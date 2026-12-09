@@ -1,0 +1,23 @@
+---
+title: "Ebru Studio"
+publishedAt: "2026-11-17"
+summary: "Zero-dependency Canvas 2D and TypeScript browser art toy simulating traditional Turkish paper marbling (ebru) with deterministic replay and unlimited undo."
+tag: "TypeScript • Canvas 2D"
+link: "https://gokcank.github.io/ebru-studio/"
+---
+
+## Project Overview
+
+**Ebru Studio** is an interactive browser art toy simulating traditional Turkish paper marbling (ebru) with **zero runtime dependencies**, allowing users to drop paint onto water and shape patterns with a stylus (*biz*) and comb (*tarak*) (MIT licensed, live on GitHub Pages).
+
+### Architecture & Technical Design
+
+- **Pure Layered Engine (`engine` → `render` → `ui`):** Mathematical marbling simulation engine completely decoupled from the browser and DOM (**TypeScript**, **Vite**, **Canvas 2D**).
+- **Deterministic Operation Log & Unlimited Undo:** Every stroke and drop is captured in a deterministic op log with checkpoints, enabling unlimited undo and reproducible replay.
+- **Tested & Performance-Budgeted:** Backed by 52 Vitest unit and golden-fixture tests, a 96,000-point budget keeping mobile rendering responsive, and a live `?debug` telemetry meter.
+
+### Key Capabilities
+
+1. **Traditional Marbling Tools:** Paint drops, seeded *battal* sprinkle, stylus (*biz*) pulls, comb (*tarak*) passes, and curated color palettes.
+2. **Responsive Framed Basin:** Screen-independent basin fitted and centered cleanly on resize or device rotation without cropping artwork.
+3. **Lightweight Zero-Dependency Build:** Fast-loading static bundle published automatically via GitHub Pages.

@@ -1,6 +1,6 @@
 # Hasan Gökcan KAHRAMAN — Portfolio
 
-Modern, minimalist, and lightweight personal portfolio website built with **Next.js 16**, **React 19**, and **TypeScript**, styled with pure SCSS modules and frosted glassmorphic cards inspired by the [Nucleus](https://gokcank.github.io/Nucleus/) design philosophy.
+Personal bilingual (TR/EN) portfolio website built with **Next.js 16**, **React 19**, and **TypeScript**, combining custom SCSS modules, frosted glassmorphic cards, and Once UI core tokens/primitives.
 
 🌐 **Live Website:** [https://gokcank.github.io](https://gokcank.github.io)
 
@@ -8,13 +8,13 @@ Modern, minimalist, and lightweight personal portfolio website built with **Next
 
 ## 🚀 Key Features
 
-- **Nucleus Minimalist Aesthetic:** Clean frosted glass panels (`glass-panel`), refined typography, and breathing room without heavy template overhead.
-- **Bilingual Support (i18n):** Seamless Turkish (TR) and English (EN) localization powered by `next-intl`.
-- **Dynamic Live Header:** Lightweight sticky navigation with real-time `Europe/Istanbul` clock, route-aware active indicators, and theme toggling.
-- **Dual Themes:** Sleek deep dark mode and warm alabaster/cream light mode with subtle ambient depth.
-- **8 Featured Projects:** Showcases offline-first Android apps and Linux desktop utilities with authentic app icons and tech stack tags.
-- **Enriched Identity:** Manifesto, core architecture pillars, categorized skill pills, and live GitHub activity metrics.
-- **Continuous Deployment:** Automated CI build verification and GitHub Pages deployment via GitHub Actions.
+- **Minimalist Glassmorphic UI:** Custom SCSS modules paired with Once UI core tokens and layout primitives.
+- **Bilingual Support (i18n):** Turkish (`/tr/`) and English (`/en/`) localization powered by `next-intl`, plus automatic browser-language detection at `/`.
+- **Dynamic Live Header:** Sticky navigation with real-time `Europe/Istanbul` clock, route-aware active indicators, theme toggle, and locale switcher.
+- **Dual Themes:** Dark mode and light mode following system preference or user selection.
+- **10 Showcase Projects:** Ad-free Android apps, Linux desktop utilities, and interactive web applications with icons, screenshot galleries, and bilingual case studies.
+- **Multi-Platform Identity:** Manifesto, core focus pillars, categorized skill pills, verified metrics, and live GitHub activity stats.
+- **Continuous Deployment:** Automated CI build verification and GitHub Pages static deployment via GitHub Actions.
 
 ---
 
@@ -23,7 +23,7 @@ Modern, minimalist, and lightweight personal portfolio website built with **Next
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Turbopack, Static Export)
 - **Library:** [React 19](https://react.dev/)
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Styling:** SCSS Modules & Vanilla CSS Variables
+- **Styling & UI:** SCSS Modules, CSS Variables & `@once-ui-system/core`
 - **Internationalization:** `next-intl`
 - **Hosting & CI/CD:** GitHub Pages & GitHub Actions
 
@@ -31,21 +31,23 @@ Modern, minimalist, and lightweight personal portfolio website built with **Next
 
 ## 📂 Featured Projects
 
-1. **[Curalis](https://github.com/gokcank/Curalis)** — Privacy-first smart medication & personal health tracker (`Kotlin • Compose`).
-2. **[TriviaQuiz](https://github.com/gokcank/TriviaQuiz)** — Offline-first Turkish trivia game with 13 categories and Play Games integration (`Kotlin • Compose`).
-3. **[Project Nucleus](https://gokcank.github.io/Nucleus/)** — Modular Linux desktop control center and web showcase (`Rust • TypeScript`).
-4. **[SatSort](https://github.com/gokcank/SatSort)** — Desktop satellite channel list editor (.sdx) for Linux (`Python • Qt6`).
-5. **[AstroYorum](https://github.com/gokcank/AstroYorum)** — AI-assisted astrology & tarot Android application (`Kotlin • Compose`).
-6. **[OptiDoc](https://github.com/gokcank/OptiDoc)** — Document and file optimization utility for Android (`Kotlin`).
-7. **[ValutaRate](https://github.com/gokcank/ValutaRate)** — Real-time currency exchange rates and financial calculator (`Kotlin`).
-8. **[NotesAssistant](https://github.com/gokcank/NotesAssistant)** — Intelligent note-taking and thought organization tool (`Kotlin`).
+1. **[Fake Hunter](https://github.com/gokcank/Fake-Hunter)** — Zero-internet-permission, dual-variant hardware verification and anti-fraud toolkit for Android (`Kotlin • Compose • Shell`, `v1.1.0`).
+2. **[Curalis](https://github.com/gokcank/Curalis)** — Local-first personal medication & health tracker with TİTCK lookup and optional encrypted backups (`Kotlin • Compose`, `v1.11.1`).
+3. **[Ebru Studio](https://gokcank.github.io/ebru-studio/)** — Zero-dependency Canvas 2D & TypeScript browser art toy simulating traditional Turkish marbling (`TypeScript • Canvas 2D`).
+4. **[ValutaRate](https://play.google.com/store/apps/details?id=com.gokcank.valutarate)** — Ad-free currency tracker and converter powered by official TCMB rates with 4-language UI (`Kotlin • Compose`, `v1.3.1`).
+5. **[OptiDoc](https://play.google.com/store/apps/details?id=com.gokcank.optidoc)** — Offline-first, ad-free ML Kit document scanner & OCR app with PDF/JPEG/TXT export (`Kotlin • Compose`, `v1.3.2`).
+6. **[AstroYorum](https://play.google.com/store/apps/details?id=com.gokcank.astroyorum)** — Ad-free Turkish AI-assisted astrology and tarot app backed by Supabase & Groq (`Kotlin • Compose`, `v1.1.4`).
+7. **[TriviaQuiz](https://play.google.com/store/apps/details?id=com.gokcank.triviaquiz)** — Offline-first, ad-free Turkish trivia game with 433 questions and 2-player Pass & Play (`Kotlin • Compose`, `v1.2.2`).
+8. **[SatSort](https://github.com/gokcank/SatSort)** — Open-source Linux Qt6/PySide6 SatcoDX (`.sdx`) satellite channel list editor with APT repo (`Python • Qt6`, `v1.1.0`).
+9. **[Project Nucleus](https://gokcank.github.io/Nucleus/)** — *Archived* (`v1.0.0`) — Modular 16-widget Linux desktop control center and documentation showcase (`Tauri • Rust`).
+10. **[NotesAssistant](https://github.com/gokcank/NotesAssistant)** — *Paused* (`v1.0.0`) — Offline-first Android notes and checklist prototype with biometric lock and Drive sync (`Kotlin • Compose`).
 
 ---
 
 ## 💻 Local Development
 
 ### Prerequisites
-- Node.js 18.17+
+- Node.js 20+
 - npm
 
 ### Setup
@@ -67,7 +69,7 @@ The site will be available at `http://localhost:3000`.
 ```bash
 npm run build
 ```
-Generates an optimized static export in the `out/` directory for deployment on GitHub Pages.
+Generates the static export in the `out/` directory for GitHub Pages deployment.
 
 ---
 

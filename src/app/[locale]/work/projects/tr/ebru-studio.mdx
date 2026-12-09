@@ -1,0 +1,23 @@
+---
+title: "Ebru Studio"
+publishedAt: "2026-11-17"
+summary: "Geleneksel Türk ebru sanatını tarayıcıda simüle eden, sıfır çalışma zamanı bağımlılıklı, deterministik işlem günlüklemeli Canvas 2D ve TypeScript web uygulaması."
+tag: "TypeScript • Canvas 2D"
+link: "https://gokcank.github.io/ebru-studio/"
+---
+
+## Proje Genel Bakışı
+
+**Ebru Studio**, geleneksel Türk ebru sanatını tarayıcıya taşıyan; suya boya damlatma, biz ve tarak ile şekil verme deneyimini **sıfır çalışma zamanı bağımlılığıyla** sunan etkileşimli bir web uygulamasıdır (MIT lisanslı, GitHub Pages üzerinde canlı).
+
+### Mimari & Teknik Tasarım
+
+- **Katmanlı Saf Motor (`engine` → `render` → `ui`):** Tarayıcı ve DOM'dan tamamen bağımsız, matematiksel deformasyon tabanlı ebru motoru (**TypeScript**, **Vite**, **Canvas 2D**).
+- **Deterministik İşlem Günlüğü & Sınırsız Geri Alma:** Her hamle deterministik bir işlem günlüğüne kaydedilir; kontrol noktaları sayesinde sınırsız geri alma ve birebir tekrar oynatma desteklenir.
+- **Test & Performans Disiplini:** 52 Vitest birim ve altın-referans (golden) testiyle doğrulanmış geometri motoru; mobil cihazlarda akıcılığı koruyan 96.000 nokta bütçesi ve canlı `?debug` performans ölçeri.
+
+### Öne Çıkan Özellikler
+
+1. **Geleneksel Ebru Araçları:** Damla, battal serpme, biz (kalem) çekme, tarak ve özelleştirilebilir renk paletleri.
+2. **Ekran Boyutuna Uyumlu Çerçeveli Tekne:** Ekran döndürme veya yeniden boyutlandırmada çizimi kesmeden merkezleyip sığdıran tekne yapısı.
+3. **Hafif & Çevrimdışı Kullanıma Hazır:** Harici paket bağımlılığı olmayan kompakt tarayıcı derlemesi.

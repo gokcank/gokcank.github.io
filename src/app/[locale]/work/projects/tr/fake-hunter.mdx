@@ -1,0 +1,27 @@
+---
+title: "Fake Hunter"
+publishedAt: "2026-11-27"
+summary: "Android oto teypleri, TV kutuları, tabletler ve telefonlar için sıfır internet izinli, çift varyantlı açık kaynak donanım doğrulama ve sahtecilik tespit araç seti (v1.1.0)."
+tag: "Kotlin • Compose • Shell"
+link: "https://github.com/gokcank/Fake-Hunter"
+images:
+  - "/images/projects/screenshots/fake-hunter/01-dashboard.webp"
+  - "/images/projects/screenshots/fake-hunter/02-classic.webp"
+  - "/images/projects/screenshots/fake-hunter/03-qr-summary.webp"
+---
+
+## Proje Genel Bakışı
+
+**Fake Hunter**, sahte RAM, şişirilmiş depolama kapasitesi veya yanıltıcı Android sürümü iddialarına sahip Android oto multimedya cihazlarını (Head Unit), TV kutularını, tabletleri ve telefonları tespit etmek için geliştirilmiş açık kaynaklı bir donanım teftiş araç setidir (**v1.1.0**, GitHub Releases). Gerçek oto multimedya mağazasında yapılan saha testlerinde 6 GB/8 çekirdek iddia edilen cihazların gerçekte 4 GB fiziksel RAM + Swap ve 4 çekirdek olduğunu ortaya çıkarmıştır.
+
+### Mimari & Teknik Tasarım
+
+- **Sıfır İnternet İzni:** Uygulama bildiriminde ağ izni bulunmaz; bu kısıt sürekli entegrasyon (CI) aşamasında otomatik kapı ile denetlenir.
+- **Çift Varyantlı Yapı:** Güncel cihazlar için **Modern (Jetpack Compose)**, zayıf GPU ve düşük RAM'li eski Android 5.0+ oto teypleri içinse tamamen hafif **Klasik (XML Views)** arayüz varyantları sunar.
+- **Bağımsız Shell & ADB Betikleri:** APK kurulumu gerektirmeden USB bellek veya bilgisayar üzerinden anında donanım denetimi yapabilen `fake_hunter.sh` ve `fake_hunter_adb.sh` betikleri içerir.
+
+### Öne Çıkan Özellikler
+
+1. **Çok Katmanlı Donanım Doğrulama:** İşlemci çekirdekleri, fiziksel RAM/Swap ayrımı, ekran çözünürlüğü, `/sys/block/*/size` blok boyutu ve isteğe bağlı root çekirdek blok analizi.
+2. **CRC32 Fiziksel Depolama Testi:** Sahte flash bellekleri yakalamak için gerçek yazma/okuma ve CRC32 veri bütünlüğü doğrulaması.
+3. **Adli ZIP Raporu & Çevrimdışı QR Özet:** SAF dosya seçici ile USB/diske kapsamlı rapor kaydetme ve telefon kamerasıyla taranabilen çevrimdışı QR özet kartı.

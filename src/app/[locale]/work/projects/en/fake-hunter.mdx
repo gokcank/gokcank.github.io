@@ -1,0 +1,27 @@
+---
+title: "Fake Hunter"
+publishedAt: "2026-11-27"
+summary: "Zero-internet-permission, dual-variant open-source hardware verification and anti-fraud toolkit for Android head units, TV boxes, tablets, and phones (v1.1.0)."
+tag: "Kotlin • Compose • Shell"
+link: "https://github.com/gokcank/Fake-Hunter"
+images:
+  - "/images/projects/screenshots/fake-hunter/01-dashboard.webp"
+  - "/images/projects/screenshots/fake-hunter/02-classic.webp"
+  - "/images/projects/screenshots/fake-hunter/03-qr-summary.webp"
+---
+
+## Project Overview
+
+**Fake Hunter** is an open-source hardware verification and anti-fraud toolkit (**v1.1.0**, GitHub Releases) built to expose spoofed RAM, inflated storage capacity, and falsified system specs on Android car head units, TV boxes, tablets, and phones. Validated in a real car-audio shop, it caught boxed head units advertised as 6 GB RAM / 8 cores that actually carried 4 GB physical RAM + swap and 4 physical cores.
+
+### Architecture & Technical Design
+
+- **CI-Enforced Zero Internet Permission:** Carries no internet permission in its manifest, enforced automatically by an Android CI permission gate.
+- **Dual-Variant Delivery:** Ships both a **Modern (Jetpack Compose)** variant and a stripped-down **Classic (XML Views)** variant supporting Android 5.0+ low-RAM head units without modern UI overhead.
+- **Standalone Shell & ADB Scripts:** Includes hardened `fake_hunter.sh` and `fake_hunter_adb.sh` scripts for instant hardware inspection from USB flash drives or a host PC without installing an APK.
+
+### Key Capabilities
+
+1. **Multi-Layer Hardware Audit:** Inspects CPU cores, physical RAM vs. swap inflation, display metrics, `/sys/block/*/size` flash blocks, and optional root partition checks.
+2. **CRC32 Physical Storage Verification:** Performs real write/read CRC32 block verification to detect fake-capacity flash chips.
+3. **Forensic ZIP Export & Offline QR Summary:** Saves full audit reports to disk/USB via SAF and generates an instant offline QR summary scannable from a phone.

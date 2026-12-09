@@ -10,7 +10,9 @@ import { Projects } from "@/components/work/Projects";
 import styles from "./ProjectDetail.module.scss";
 
 const iconMap: Record<string, string> = {
+  "fake-hunter": "/images/projects/fake-hunter.png",
   curalis: "/images/projects/curalis.png",
+  "ebru-studio": "/images/projects/ebru-studio.png",
   nucleus: "/images/projects/nucleus.png",
   satsort: "/images/projects/satsort.png",
   triviaquiz: "/images/projects/triviaquiz.png",
@@ -21,7 +23,9 @@ const iconMap: Record<string, string> = {
 };
 
 const defaultLinks: Record<string, string> = {
+  "fake-hunter": "https://github.com/gokcank/Fake-Hunter",
   curalis: "https://github.com/gokcank/Curalis",
+  "ebru-studio": "https://gokcank.github.io/ebru-studio/",
   nucleus: "https://gokcank.github.io/Nucleus/",
   satsort: "https://github.com/gokcank/SatSort",
   triviaquiz: "https://play.google.com/store/apps/details?id=com.gokcank.triviaquiz",
@@ -98,6 +102,9 @@ export async function generateMetadata({
 function getActionLabel(link: string, isTr: boolean): string {
   if (link.includes("play.google.com")) {
     return isTr ? "Google Play'de Gör" : "View on Google Play";
+  }
+  if (link.includes("github.io/ebru-studio")) {
+    return isTr ? "Canlı Uygulamayı Aç" : "Open Live App";
   }
   if (link.includes("github.io/Nucleus")) {
     return isTr ? "Canlı Web Vitrini" : "Live Web Showcase";
@@ -203,6 +210,33 @@ export default async function Project({
           <p className={styles.heroSummary}>{post.metadata.summary}</p>
         )}
       </header>
+
+      {/* Screenshots Gallery */}
+      {post.metadata.images && post.metadata.images.length > 0 && (
+        <section className={styles.screenshotsSection} aria-label={isTr ? "Ekran Görüntüleri" : "Screenshots"}>
+          <h2 className={styles.screenshotsHeading}>
+            {isTr ? "Ekran Görüntüleri" : "Screenshots"}
+          </h2>
+          <div className={post.metadata.images.length === 1 ? styles.screenshotsSingle : styles.screenshotsGrid}>
+            {post.metadata.images.map((src: string, idx: number) => (
+              <a
+                key={src}
+                href={src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.screenshotCard}
+              >
+                <img
+                  src={src}
+                  alt={`${post.metadata.title} ${isTr ? "ekran görüntüsü" : "screenshot"} ${idx + 1}`}
+                  loading="lazy"
+                  className={styles.screenshotImg}
+                />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Case Study Content Body */}
       <article className={styles.articleBody}>

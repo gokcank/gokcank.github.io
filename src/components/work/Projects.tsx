@@ -22,7 +22,9 @@ interface ProjectsProps {
 }
 
 const iconMap: Record<string, string> = {
+  "fake-hunter": "/images/projects/fake-hunter.png",
   curalis: "/images/projects/curalis.png",
+  "ebru-studio": "/images/projects/ebru-studio.png",
   nucleus: "/images/projects/nucleus.png",
   satsort: "/images/projects/satsort.png",
   triviaquiz: "/images/projects/triviaquiz.png",
@@ -31,6 +33,19 @@ const iconMap: Record<string, string> = {
   optidoc: "/images/projects/optidoc.png",
   valutarate: "/images/projects/valutarate.png",
 };
+
+const PROJECT_ORDER = [
+  "fake-hunter",
+  "curalis",
+  "ebru-studio",
+  "valutarate",
+  "optidoc",
+  "astroyorum",
+  "triviaquiz",
+  "satsort",
+  "nucleus",
+  "notesassistant",
+];
 
 export function Projects({ range, exclude, locale = "en" }: ProjectsProps) {
   let allProjects: ProjectPost[] = [];
@@ -54,6 +69,11 @@ export function Projects({ range, exclude, locale = "en" }: ProjectsProps) {
   }
 
   const sortedProjects = allProjects.sort((a, b) => {
+    const idxA = PROJECT_ORDER.indexOf(a.slug);
+    const idxB = PROJECT_ORDER.indexOf(b.slug);
+    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+    if (idxA !== -1) return -1;
+    if (idxB !== -1) return 1;
     return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 

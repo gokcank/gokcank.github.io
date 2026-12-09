@@ -46,7 +46,7 @@ const home: Home = {
         </Text>
       </Row>
     ),
-    href: "/work/curalis",
+    href: "/work/fake-hunter",
   },
   subline: <></>,
 };
