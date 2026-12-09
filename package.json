@@ -3,21 +3,16 @@
   "version": "2.3.0",
   "scripts": {
     "dev": "next dev",
-    "export": "next export",
     "build": "next build",
     "biome-write": "npx @biomejs/biome format --write .",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
-    "@mdx-js/loader": "^3.1.0",
-    "@next/mdx": "^16.0.10",
     "@once-ui-system/core": "latest",
     "@swc/helpers": "^0.5.23",
     "classnames": "^2.5.1",
-    "cookie": "^1.0.2",
     "gray-matter": "^4.0.3",
-    "lint-staged": "^16.1.5",
     "next": "^16.0.10",
     "next-intl": "^4.13.1",
     "next-mdx-remote": "^6.0.0",
@@ -29,7 +24,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "@types/cookie": "^0.6.0",
     "@types/node": "^20.17.30",
     "@types/react": "^19.2.4",
     "@types/react-dom": "^19.2.3",

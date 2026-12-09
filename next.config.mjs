@@ -1,18 +1,12 @@
-import mdx from "@next/mdx";
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n.ts');
-
-const withMDX = mdx({
-  extension: /\.mdx?$/,
-  options: {},
-});
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
   trailingSlash: true,
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
+  pageExtensions: ["ts", "tsx"],
   transpilePackages: ["next-mdx-remote"],
   images: {
     unoptimized: true,
@@ -30,4 +24,4 @@ const nextConfig = {
   },
 };
 
-export default withNextIntl(withMDX(nextConfig));
+export default withNextIntl(nextConfig);

@@ -2,7 +2,6 @@
   "Home": {
     "headline": "Yapay zeka asistanları (AI-Assisted) ve modern teknolojiler kullanarak fikirleri uçtan uca Android uygulamalarına dönüştürüyorum.",
     "featuredProject": "Öne Çıkan Proje",
-    "latestBlog": "Blogdan son yazılar",
     "allProjects": "Tüm Projeleri Gör"
   },
   "About": {
@@ -28,12 +27,6 @@
   "Navigation": {
     "home": "Ana Sayfa",
     "about": "Hakkında",
-    "work": "Projeler",
-    "blog": "Blog",
-    "gallery": "Galeri"
-  },
-  "Common": {
-    "underConstruction": "Yapım Aşamasında",
-    "underConstructionDesc": "Bu bölüm şu anda yapım aşamasındadır."
+    "work": "Projeler"
   }
 }

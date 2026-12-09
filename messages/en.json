@@ -2,7 +2,6 @@
   "Home": {
     "headline": "I transform ideas into end-to-end Android applications using AI assistants and modern technologies.",
     "featuredProject": "Featured Project",
-    "latestBlog": "Latest from the blog",
     "allProjects": "View All Projects"
   },
   "About": {
@@ -28,12 +27,6 @@
   "Navigation": {
     "home": "Home",
     "about": "About",
-    "work": "Work",
-    "blog": "Blog",
-    "gallery": "Gallery"
-  },
-  "Common": {
-    "underConstruction": "Under Construction",
-    "underConstructionDesc": "This section is currently under construction."
+    "work": "Work"
   }
 }

@@ -33,10 +33,10 @@ const defaultLinks: Record<string, string> = {
 
 export async function generateStaticParams(): Promise<{ locale: string; slug: string }[]> {
   const locales = ["tr", "en"];
-  const posts = getPosts(["src", "app", "[locale]", "work", "projects"]);
   const params: { locale: string; slug: string }[] = [];
 
   for (const locale of locales) {
+    const posts = getPosts(["src", "app", "[locale]", "work", "projects", locale]);
     for (const post of posts) {
       params.push({
         locale,
@@ -62,7 +62,7 @@ export async function generateMetadata({
     posts = [];
   }
   if (!posts || posts.length === 0) {
-    posts = getPosts(["src", "app", "[locale]", "work", "projects"]);
+    posts = getPosts(["src", "app", "[locale]", "work", "projects", "en"]);
   }
 
   const post = posts.find((p) => p.slug === slugPath);
@@ -121,7 +121,7 @@ export default async function Project({
     posts = [];
   }
   if (!posts || posts.length === 0) {
-    posts = getPosts(["src", "app", "[locale]", "work", "projects"]);
+    posts = getPosts(["src", "app", "[locale]", "work", "projects", "en"]);
   }
 
   const post = posts.find((p) => p.slug === slugPath);

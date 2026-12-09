@@ -43,7 +43,7 @@ export function Projects({ range, exclude, locale = "en" }: ProjectsProps) {
   
   if (!allProjects || allProjects.length === 0) {
     try {
-      allProjects = getPosts(["src", "app", "[locale]", "work", "projects"]);
+      allProjects = getPosts(["src", "app", "[locale]", "work", "projects", "en"]);
     } catch {
       allProjects = [];
     }

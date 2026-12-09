@@ -8,7 +8,7 @@ export default async function sitemap() {
   const today = new Date().toISOString().split("T")[0];
 
   const activeRoutes = Object.keys(routesConfig).filter(
-    (route) => routesConfig[route as keyof typeof routesConfig] && route !== "/blog" && route !== "/gallery",
+    (route) => routesConfig[route as keyof typeof routesConfig],
   );
 
   const entries: { url: string; lastModified: string }[] = [];
@@ -29,7 +29,7 @@ export default async function sitemap() {
         works = [];
       }
       if (works.length === 0) {
-        works = getPosts(["src", "app", "[locale]", "work", "projects"]);
+        works = getPosts(["src", "app", "[locale]", "work", "projects", "en"]);
       }
 
       for (const post of works) {

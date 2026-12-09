@@ -87,22 +87,6 @@ export const Header = () => {
                 {t("about")}
               </Link>
             )}
-            {routes["/blog"] && (
-              <Link
-                href={`/${locale}/blog`}
-                className={`${styles.navItem} ${pathname.startsWith("/blog") ? styles.active : ""}`}
-              >
-                {t("blog")}
-              </Link>
-            )}
-            {routes["/gallery"] && (
-              <Link
-                href={`/${locale}/gallery`}
-                className={`${styles.navItem} ${pathname.startsWith("/gallery") ? styles.active : ""}`}
-              >
-                {t("gallery")}
-              </Link>
-            )}
           </nav>
 
           <div className={styles.divider} />

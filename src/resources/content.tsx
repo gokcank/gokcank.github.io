@@ -1,4 +1,4 @@
-import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import { About, Home, Person, Social, Work } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
@@ -11,12 +11,6 @@ const person: Person = {
   location: "Europe/Istanbul", 
   languages: ["Turkish", "English"], 
   locale: "en", 
-};
-
-const newsletter: Newsletter = {
-  display: false,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>My weekly newsletter</>,
 };
 
 const social: Social = [
@@ -129,13 +123,6 @@ const about: About = {
   },
 };
 
-const blog: Blog = {
-  path: "/blog",
-  label: "Blog",
-  title: "Under Construction",
-  description: `This section is currently under construction.`,
-};
-
 const work: Work = {
   path: "/work",
   label: "Work",
@@ -143,12 +130,4 @@ const work: Work = {
   description: `AI-Assisted Android projects by ${person.name}`,
 };
 
-const gallery: Gallery = {
-  path: "/gallery",
-  label: "Gallery",
-  title: `Under Construction`,
-  description: `This section is currently under construction.`,
-  images: [],
-};
-
-export { person, social, newsletter, home, about, blog, work, gallery };
+export { person, social, home, about, work };
