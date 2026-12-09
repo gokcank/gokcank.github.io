@@ -26,6 +26,24 @@
   > *:nth-child(n + 3) {
     grid-column: span 3;
   }
+
+  &[data-count="7"] {
+    > *:nth-child(n + 5) {
+      grid-column: span 2;
+    }
+  }
+
+  &[data-count="2"] {
+    > * {
+      grid-column: span 3;
+    }
+  }
+
+  &[data-count="1"] {
+    > * {
+      grid-column: span 6;
+    }
+  }
 }
 
 @media (max-width: 900px) {
@@ -34,6 +52,10 @@
 
     > * {
       grid-column: span 1 !important;
+    }
+
+    &[data-count="1"] > * {
+      grid-column: span 2 !important;
     }
   }
 }
@@ -49,5 +71,9 @@
   .projectsGridBento {
     grid-template-columns: 1fr;
     gap: 1rem;
+
+    &[data-count="1"] > * {
+      grid-column: span 1 !important;
+    }
   }
 }

@@ -12,6 +12,7 @@ interface ProjectCardProps {
   caseStudyLabel?: string;
   viewProjectLabel?: string;
   featured?: boolean;
+  mutedTag?: boolean;
   eyebrow?: string;
   highlights?: string[];
 }
@@ -26,6 +27,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   caseStudyLabel = "Read case study",
   viewProjectLabel = "View project",
   featured = false,
+  mutedTag = false,
   eyebrow,
   highlights,
 }) => {
@@ -46,7 +48,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
             {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
           </div>
-          {tag && <span className={styles.tag}>{tag}</span>}
+          {tag && (
+            <span className={classNames(styles.tag, mutedTag && styles.tagMuted)}>
+              {tag}
+            </span>
+          )}
         </div>
 
         <h3 className={styles.title}>{title}</h3>

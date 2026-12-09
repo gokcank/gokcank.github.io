@@ -1,6 +1,12 @@
 import classNames from "classnames";
 import { getPosts } from "@/utils/utils";
 import { ProjectCard } from "@/components";
+import {
+  PROJECT_ICON_MAP,
+  getFakeHunterSpotlightProps,
+  isMutedStatusSlug,
+  sortRawProjects,
+} from "./projectCatalog";
 import styles from "./Projects.module.scss";
 
 interface ProjectPost {
@@ -22,32 +28,6 @@ interface ProjectsProps {
   locale?: string;
   spotlightFirst?: boolean;
 }
-
-const iconMap: Record<string, string> = {
-  "fake-hunter": "/images/projects/fake-hunter.png",
-  curalis: "/images/projects/curalis.png",
-  "ebru-studio": "/images/projects/ebru-studio.png",
-  nucleus: "/images/projects/nucleus.png",
-  satsort: "/images/projects/satsort.png",
-  triviaquiz: "/images/projects/triviaquiz.png",
-  notesassistant: "/images/projects/notesassistant.png",
-  astroyorum: "/images/projects/astroyorum.png",
-  optidoc: "/images/projects/optidoc.png",
-  valutarate: "/images/projects/valutarate.png",
-};
-
-const PROJECT_ORDER = [
-  "fake-hunter",
-  "curalis",
-  "ebru-studio",
-  "valutarate",
-  "optidoc",
-  "astroyorum",
-  "triviaquiz",
-  "satsort",
-  "nucleus",
-  "notesassistant",
-];
 
 export function Projects({
   range,
@@ -75,17 +55,7 @@ export function Projects({
     allProjects = allProjects.filter((post) => !exclude.includes(post.slug));
   }
 
-  const sortedProjects = allProjects.sort((a, b) => {
-    const idxA = PROJECT_ORDER.indexOf(a.slug);
-    const idxB = PROJECT_ORDER.indexOf(b.slug);
-    if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-    if (idxA !== -1) return -1;
-    if (idxB !== -1) return 1;
-    return (
-      new Date(b.metadata.publishedAt).getTime() -
-      new Date(a.metadata.publishedAt).getTime()
-    );
-  });
+  const sortedProjects = sortRawProjects(allProjects);
 
   const displayedProjects = range
     ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
@@ -97,10 +67,14 @@ export function Projects({
         className={classNames(
           spotlightFirst ? styles.projectsGridBento : styles.projectsGrid,
         )}
+        data-count={displayedProjects.length}
       >
         {displayedProjects.map((post, index) => {
           const isSpotlight =
             spotlightFirst && index === 0 && post.slug === "fake-hunter";
+          const spotlightProps = isSpotlight
+            ? getFakeHunterSpotlightProps(locale)
+            : undefined;
 
           return (
             <ProjectCard
@@ -109,31 +83,16 @@ export function Projects({
               title={post.metadata.title}
               description={post.metadata.summary}
               tag={post.metadata.tag}
+              mutedTag={isMutedStatusSlug(post.slug)}
               link={post.metadata.link}
-              icon={iconMap[post.slug]}
+              icon={PROJECT_ICON_MAP[post.slug]}
               caseStudyLabel={
                 locale === "tr" ? "Detayları İncele" : "Read case study"
               }
               viewProjectLabel={locale === "tr" ? "Projeyi Gör" : "View project"}
-              featured={isSpotlight}
-              eyebrow={
-                isSpotlight
-                  ? locale === "tr"
-                    ? "ÖNE ÇIKAN · ANDROID"
-                    : "SPOTLIGHT · ANDROID"
-                  : undefined
-              }
-              highlights={
-                isSpotlight
-                  ? locale === "tr"
-                    ? ["Sıfır İnternet İzni", "Çift Varyant", "CRC32 Doğrulama"]
-                    : [
-                        "Zero Internet Permission",
-                        "Dual Variants",
-                        "CRC32 Verification",
-                      ]
-                  : undefined
-              }
+              featured={spotlightProps?.featured}
+              eyebrow={spotlightProps?.eyebrow}
+              highlights={spotlightProps?.highlights}
             />
           );
         })}

@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
 import { baseURL, about, person, work } from "@/resources";
 import { JsonLd } from "@/components";
-import { Projects } from "@/components/work/Projects";
+import { WorkCatalog } from "@/components/work/WorkCatalog";
+import {
+  PROJECT_ICON_MAP,
+  ProjectSummaryItem,
+  getProjectPlatform,
+  isMutedStatusSlug,
+  sortRawProjects,
+} from "@/components/work/projectCatalog";
+import { getPosts } from "@/utils/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import styles from "./WorkPage.module.scss";
 
 export async function generateMetadata({
   params,
@@ -48,20 +57,46 @@ export default async function Work({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "Navigation" });
-  const description =
-    locale === "tr"
-      ? `${person.name} tarafından geliştirilen yapay zeka destekli Android, Linux ve Web projeleri`
-      : `AI-Assisted Android, Linux, and Web projects by ${person.name}`;
+  const tNav = await getTranslations({ locale, namespace: "Navigation" });
+  const tWork = await getTranslations({ locale, namespace: "Work" });
+
+  let rawPosts = getPosts(["src", "app", "[locale]", "work", "projects", locale]);
+  if (!rawPosts || rawPosts.length === 0) {
+    rawPosts = getPosts(["src", "app", "[locale]", "work", "projects", "en"]);
+  }
+
+  const projects: ProjectSummaryItem[] = sortRawProjects(rawPosts).map(
+    (post) => ({
+      slug: post.slug,
+      platform: getProjectPlatform(post.slug),
+      title: post.metadata.title,
+      summary: post.metadata.summary,
+      tag: post.metadata.tag,
+      link: post.metadata.link,
+      publishedAt: post.metadata.publishedAt,
+      icon: PROJECT_ICON_MAP[post.slug],
+      mutedTag: isMutedStatusSlug(post.slug),
+    }),
+  );
+
+  const labels = {
+    filterAll: tWork("filterAll"),
+    filterAndroid: tWork("filterAndroid"),
+    filterLinux: tWork("filterLinux"),
+    filterWeb: tWork("filterWeb"),
+    emptyState: tWork("emptyState"),
+    caseStudyLabel: locale === "tr" ? "Detayları İncele" : "Read case study",
+    viewProjectLabel: locale === "tr" ? "Projeyi Gör" : "View project",
+  };
 
   return (
-    <div style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "2rem 1.5rem 4rem" }}>
+    <div className={styles.pageContainer}>
       <JsonLd
         as="webPage"
         baseURL={baseURL}
         path={`/${locale}${work.path}/`}
-        title={t("work")}
-        description={description}
+        title={tNav("work")}
+        description={tWork("subtitle")}
         image={`${baseURL}${person.avatar}`}
         author={{
           name: person.name,
@@ -69,18 +104,16 @@ export default async function Work({
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <h1
-        style={{
-          textAlign: "center",
-          fontSize: "2.25rem",
-          fontWeight: 700,
-          margin: "0 0 2rem",
-          color: "var(--text-heading)",
-        }}
-      >
-        {t("work")}
-      </h1>
-      <Projects locale={locale} />
+
+      <header className={styles.editorialHeader}>
+        <span className={styles.eyebrow}>
+          {`${projects.length} ${tWork("eyebrowSuffix")}`}
+        </span>
+        <h1 className={styles.title}>{tWork("title")}</h1>
+        <p className={styles.subtitle}>{tWork("subtitle")}</p>
+      </header>
+
+      <WorkCatalog projects={projects} locale={locale} labels={labels} />
     </div>
   );
 }

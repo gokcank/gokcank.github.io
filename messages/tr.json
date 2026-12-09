@@ -42,5 +42,15 @@
   },
   "Footer": {
     "allRightsReserved": "Tüm hakları saklıdır."
+  },
+  "Work": {
+    "eyebrowSuffix": "PROJE · ANDROID · LINUX · WEB",
+    "title": "Projeler",
+    "subtitle": "Google Play Store'daki reklamsız Android uygulamaları, Linux masaüstü araçları ve etkileşimli web projeleri.",
+    "filterAll": "Tümü",
+    "filterAndroid": "Android",
+    "filterLinux": "Linux",
+    "filterWeb": "Web",
+    "emptyState": "Bu kategoride proje bulunamadı."
   }
 }

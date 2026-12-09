@@ -1,0 +1,47 @@
+.pageContainer {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.editorialHeader {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.title {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-heading);
+  margin: 0 0 0.75rem;
+}
+
+.subtitle {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text);
+  max-width: 680px;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .pageContainer {
+    padding: 1.75rem 1rem 3rem;
+  }
+}

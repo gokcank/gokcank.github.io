@@ -42,5 +42,15 @@
   },
   "Footer": {
     "allRightsReserved": "All rights reserved."
+  },
+  "Work": {
+    "eyebrowSuffix": "PROJECTS · ANDROID · LINUX · WEB",
+    "title": "Projects",
+    "subtitle": "Ad-free Android apps on Google Play Store, Linux desktop utilities, and interactive web applications.",
+    "filterAll": "All",
+    "filterAndroid": "Android",
+    "filterLinux": "Linux",
+    "filterWeb": "Web",
+    "emptyState": "No projects found in this category."
   }
 }

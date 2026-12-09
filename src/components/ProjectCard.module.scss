@@ -114,6 +114,11 @@
   white-space: nowrap;
 }
 
+.tagMuted {
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+}
+
 .title {
   font-family: var(--font-heading), system-ui, sans-serif;
   font-size: 1.2rem;
