@@ -1,4 +1,3 @@
-import { IconName } from "@/resources/icons";
 import { zones } from "tzdata";
 
 /**
@@ -41,11 +40,8 @@ export type Person = {
 export type Social = Array<{
   /** Name of the social platform */
   name: string;
-  /** Icon for the social platform
-   * The icons are a part of "src/resources/icons.ts" file.
-   * If you need a different icon, import it there and reference it everywhere else
-   */
-  icon: IconName;
+  /** Icon identifier for the social platform */
+  icon: string;
   /**
    * The link to the social platform
    *

@@ -1,33 +1,47 @@
-import "@once-ui-system/core/css/styles.css";
-import "@once-ui-system/core/css/tokens.css";
 import "@/resources/custom.css";
-
+import type { Metadata } from "next";
 import classNames from "classnames";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, setRequestLocale } from "next-intl/server";
 
-import {
-  Column,
-  Flex,
-  Meta,
-} from "@once-ui-system/core";
-import { Footer, Header, Providers } from "@/components";
-import { baseURL, fonts, style, dataStyle, home, person } from "@/resources";
+import { Footer, Header } from "@/components";
+import { baseURL, fonts, home, person } from "@/resources";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale } = await params;
   const isTr = locale === "tr";
-  return Meta.generate({
-    title: isTr ? `${person.name} — Portföy` : `${person.name} — Portfolio`,
-    description: isTr
-      ? "Yapay zeka destekli Android, Linux ve Web geliştirici portföyü."
-      : "AI-Assisted Android, Linux, and Web developer portfolio.",
-    baseURL: baseURL,
-    path: `/${locale}/`,
-    image: home.image,
-  });
-}
+  const title = isTr ? `${person.name} — Portföy` : `${person.name} — Portfolio`;
+  const description = isTr
+    ? "Yapay zeka destekli Android, Linux ve Web geliştirici portföyü."
+    : "AI-Assisted Android, Linux, and Web developer portfolio.";
+  const url = `${baseURL}/${locale}/`;
+  const imageUrl = `${baseURL}${home.image}`;
 
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+  return {
+    metadataBase: new URL(baseURL),
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: person.name,
+      images: [{ url: imageUrl }],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
 
 export function generateStaticParams() {
   return [{ locale: "tr" }, { locale: "en" }];
@@ -35,26 +49,22 @@ export function generateStaticParams() {
 
 export default async function RootLayout({
   children,
-  params
+  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: Promise<{locale: string}>;
+  params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
   setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
-    <NextIntlClientProvider messages={messages} locale={locale}>
-    <Flex
-      suppressHydrationWarning
-      as="html"
+    <html
       lang={locale}
-      fillWidth
+      suppressHydrationWarning
       className={classNames(
         fonts.heading.variable,
         fonts.body.variable,
-        fonts.label.variable,
         fonts.code.variable,
       )}
     >
@@ -65,51 +75,10 @@ export default async function RootLayout({
             __html: `
               (function() {
                 try {
-                  const root = document.documentElement;
-                  const defaultTheme = 'system';
-                  
-                  // Set defaults from config
-                  const config = ${JSON.stringify({
-                    brand: style.brand,
-                    accent: style.accent,
-                    neutral: style.neutral,
-                    solid: style.solid,
-                    "solid-style": style.solidStyle,
-                    border: style.border,
-                    surface: style.surface,
-                    transition: style.transition,
-                    scaling: style.scaling,
-                    "viz-style": dataStyle.variant,
-                  })};
-                  
-                  // Apply default values
-                  Object.entries(config).forEach(([key, value]) => {
-                    root.setAttribute('data-' + key, value);
-                  });
-                  
-                  // Resolve theme
-                  const resolveTheme = (themeValue) => {
-                    if (!themeValue || themeValue === 'system') {
-                      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                    }
-                    return themeValue;
-                  };
-                  
-                  // Apply saved theme
-                  const savedTheme = localStorage.getItem('data-theme');
-                  const resolvedTheme = resolveTheme(savedTheme);
-                  root.setAttribute('data-theme', resolvedTheme);
-                  
-                  // Apply any saved style overrides
-                  const styleKeys = Object.keys(config);
-                  styleKeys.forEach(key => {
-                    const value = localStorage.getItem('data-' + key);
-                    if (value) {
-                      root.setAttribute('data-' + key, value);
-                    }
-                  });
+                  var saved = localStorage.getItem('data-theme');
+                  var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+                  document.documentElement.setAttribute('data-theme', theme);
                 } catch (e) {
-                  console.error('Failed to initialize theme:', e);
                   document.documentElement.setAttribute('data-theme', 'dark');
                 }
               })();
@@ -117,25 +86,13 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <Providers>
-        <Column
-          as="body"
-          fillWidth
-          style={{ minHeight: "100vh", backgroundColor: "var(--bg)" }}
-          margin="0"
-          padding="0"
-          horizontal="center"
-        >
+      <body className="app-shell">
+        <NextIntlClientProvider messages={messages} locale={locale}>
           <Header />
-          <Flex zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
-            <Flex horizontal="center" fillWidth minHeight="0">
-              {children}
-            </Flex>
-          </Flex>
+          <main className="app-main">{children}</main>
           <Footer />
-        </Column>
-      </Providers>
-    </Flex>
-    </NextIntlClientProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }

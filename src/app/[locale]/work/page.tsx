@@ -1,39 +1,66 @@
-import { Column, Meta, Schema } from "@once-ui-system/core";
+import type { Metadata } from "next";
 import { baseURL, about, person, work } from "@/resources";
+import { JsonLd } from "@/components";
 import { Projects } from "@/components/work/Projects";
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'Navigation' });
-  const description = locale === "tr"
-    ? `${person.name} tarafından geliştirilen yapay zeka destekli Android, Linux ve Web projeleri`
-    : `AI-Assisted Android, Linux, and Web projects by ${person.name}`;
-  return Meta.generate({
-    title: `${t('work')} | ${person.name}`,
+  const t = await getTranslations({ locale, namespace: "Navigation" });
+  const title = `${t("work")} | ${person.name}`;
+  const description =
+    locale === "tr"
+      ? `${person.name} tarafından geliştirilen yapay zeka destekli Android, Linux ve Web projeleri`
+      : `AI-Assisted Android, Linux, and Web projects by ${person.name}`;
+  const url = `${baseURL}/${locale}${work.path}/`;
+  const imageUrl = `${baseURL}${person.avatar}`;
+
+  return {
+    title,
     description,
-    baseURL: baseURL,
-    image: person.avatar,
-    path: `/${locale}${work.path}/`,
-  });
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: person.name,
+      images: [{ url: imageUrl }],
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
 }
 
-export default async function Work({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Work({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'Navigation' });
-  const description = locale === "tr"
-    ? `${person.name} tarafından geliştirilen yapay zeka destekli Android, Linux ve Web projeleri`
-    : `AI-Assisted Android, Linux, and Web projects by ${person.name}`;
+  const t = await getTranslations({ locale, namespace: "Navigation" });
+  const description =
+    locale === "tr"
+      ? `${person.name} tarafından geliştirilen yapay zeka destekli Android, Linux ve Web projeleri`
+      : `AI-Assisted Android, Linux, and Web projects by ${person.name}`;
 
   return (
-    <Column maxWidth="m" paddingTop="24">
-      <Schema
+    <div style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "2rem 1.5rem 4rem" }}>
+      <JsonLd
         as="webPage"
         baseURL={baseURL}
         path={`/${locale}${work.path}/`}
-        title={t('work')}
+        title={t("work")}
         description={description}
         image={`${baseURL}${person.avatar}`}
         author={{
@@ -42,10 +69,18 @@ export default async function Work({ params }: { params: Promise<{ locale: strin
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <h1 style={{ textAlign: "center", fontSize: "2.25rem", fontWeight: 700, margin: "1rem 0 2rem", color: "var(--text-heading)" }}>
-        {t('work')}
+      <h1
+        style={{
+          textAlign: "center",
+          fontSize: "2.25rem",
+          fontWeight: 700,
+          margin: "0 0 2rem",
+          color: "var(--text-heading)",
+        }}
+      >
+        {t("work")}
       </h1>
       <Projects locale={locale} />
-    </Column>
+    </div>
   );
 }

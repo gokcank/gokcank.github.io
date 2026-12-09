@@ -3,7 +3,7 @@
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-btn, 8px);
+  border-radius: var(--radius-btn);
   padding: 2px;
   gap: 2px;
 }
@@ -12,12 +12,13 @@
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-family: var(--font-code), monospace;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
   line-height: 1;
 
   &:hover {
@@ -25,8 +26,7 @@
   }
 
   &.active {
-    background: var(--surface-elevated);
-    color: var(--text-heading);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: var(--accent-bg);
+    color: var(--accent);
   }
 }

@@ -1,5 +1,4 @@
 import { About, Home, Person, Social, Work } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
   firstName: "Hasan",
@@ -37,15 +36,7 @@ const home: Home = {
   headline: <>Yapay zeka asistanları (AI-Assisted) ve modern teknolojilerle fikirleri uçtan uca Android uygulamalarına, Linux masaüstü araçlarına ve web projelerine dönüştürüyorum.</>,
   featured: {
     display: true,
-    title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">AI-Assisted</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          Featured Project
-        </Text>
-      </Row>
-    ),
+    title: "Fake Hunter v1.1.0",
     href: "/work/fake-hunter",
   },
   subline: <></>,

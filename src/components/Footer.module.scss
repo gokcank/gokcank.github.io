@@ -3,13 +3,11 @@
   border-top: 1px solid var(--border);
   margin-top: auto;
   background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .footerContainer {
-  max-width: 1000px;
+  max-width: var(--container-max);
   margin: 0 auto;
   padding: 1.5rem;
   display: flex;
@@ -26,7 +24,7 @@
 
   strong {
     color: var(--text-heading);
-    font-weight: 500;
+    font-weight: 600;
   }
 }
 
@@ -43,20 +41,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.65rem;
-  border-radius: var(--radius-btn, 8px);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-btn);
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--bg-subtle);
   color: var(--text);
-  font-size: 0.8rem;
+  font-family: var(--font-code), monospace;
+  font-size: 0.78rem;
   font-weight: 500;
   text-decoration: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
     background: var(--surface-hover);
     border-color: var(--border-hover);
-    color: var(--text-heading);
+    color: var(--accent);
     transform: translateY(-1px);
   }
 

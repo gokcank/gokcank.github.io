@@ -11,7 +11,5 @@ export {
   routes,
   baseURL,
   fonts,
-  style,
   schema,
-  dataStyle,
 } from "./once-ui.config";

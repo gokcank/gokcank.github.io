@@ -2,9 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { getPosts } from "@/utils/utils";
-import { Schema } from "@once-ui-system/core";
+import { CustomMDX, JsonLd } from "@/components";
 import { baseURL, about, person, work } from "@/resources";
-import { CustomMDX } from "@/components";
 import { Metadata } from "next";
 import { Projects } from "@/components/work/Projects";
 import styles from "./ProjectDetail.module.scss";
@@ -143,7 +142,7 @@ export default async function Project({
 
   return (
     <main className={styles.pageContainer}>
-      <Schema
+      <JsonLd
         as="blogPosting"
         baseURL={baseURL}
         path={`/${locale}${work.path}/${post.slug}/`}
