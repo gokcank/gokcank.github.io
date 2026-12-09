@@ -1,40 +1,55 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { Metadata } from "next";
 import { getPosts } from "@/utils/utils";
 import { CustomMDX, JsonLd } from "@/components";
-import { baseURL, about, person, work } from "@/resources";
-import { Metadata } from "next";
 import { Projects } from "@/components/work/Projects";
+import {
+  PROJECT_ICON_MAP,
+  getProjectPlatform,
+} from "@/components/work/projectCatalog";
+import { baseURL, about, person, work } from "@/resources";
 import styles from "./ProjectDetail.module.scss";
 
-const iconMap: Record<string, string> = {
-  "fake-hunter": "/images/projects/fake-hunter.png",
-  curalis: "/images/projects/curalis.png",
-  "ebru-studio": "/images/projects/ebru-studio.png",
-  nucleus: "/images/projects/nucleus.png",
-  satsort: "/images/projects/satsort.png",
-  triviaquiz: "/images/projects/triviaquiz.png",
-  notesassistant: "/images/projects/notesassistant.png",
-  astroyorum: "/images/projects/astroyorum.png",
-  optidoc: "/images/projects/optidoc.png",
-  valutarate: "/images/projects/valutarate.png",
-};
-
-const defaultLinks: Record<string, string> = {
+const DEFAULT_LINKS: Record<string, string> = {
   "fake-hunter": "https://github.com/gokcank/Fake-Hunter",
   curalis: "https://github.com/gokcank/Curalis",
   "ebru-studio": "https://gokcank.github.io/ebru-studio/",
   nucleus: "https://gokcank.github.io/Nucleus/",
   satsort: "https://github.com/gokcank/SatSort",
-  triviaquiz: "https://play.google.com/store/apps/details?id=com.gokcank.triviaquiz",
+  triviaquiz:
+    "https://play.google.com/store/apps/details?id=com.gokcank.triviaquiz",
   notesassistant: "https://github.com/gokcank/NotesAssistant",
-  astroyorum: "https://play.google.com/store/apps/details?id=com.gokcank.astroyorum",
+  astroyorum:
+    "https://play.google.com/store/apps/details?id=com.gokcank.astroyorum",
   optidoc: "https://play.google.com/store/apps/details?id=com.gokcank.optidoc",
-  valutarate: "https://play.google.com/store/apps/details?id=com.gokcank.valutarate",
+  valutarate:
+    "https://play.google.com/store/apps/details?id=com.gokcank.valutarate",
 };
 
-export async function generateStaticParams(): Promise<{ locale: string; slug: string }[]> {
+const PROJECT_STATUS_MAP: Record<string, { tr: string; en: string }> = {
+  "fake-hunter": { tr: "v1.1.0 · Aktif", en: "v1.1.0 · Active" },
+  curalis: { tr: "v1.11.1 · Aktif", en: "v1.11.1 · Active" },
+  "ebru-studio": { tr: "Canlı Web · Aktif", en: "Live Web · Active" },
+  valutarate: { tr: "v1.3.1 · Aktif", en: "v1.3.1 · Active" },
+  optidoc: { tr: "v1.3.2 · Aktif", en: "v1.3.2 · Active" },
+  astroyorum: { tr: "v1.1.4 · Aktif", en: "v1.1.4 · Active" },
+  triviaquiz: { tr: "v1.2.2 · Aktif", en: "v1.2.2 · Active" },
+  satsort: { tr: "v1.1.0 · Aktif", en: "v1.1.0 · Active" },
+  nucleus: { tr: "Arşivlendi", en: "Archived" },
+  notesassistant: { tr: "Askıda", en: "Paused" },
+};
+
+const PLATFORM_LABELS = {
+  android: { tr: "Android", en: "Android" },
+  linux: { tr: "Linux Masaüstü", en: "Linux Desktop" },
+  web: { tr: "Web", en: "Web" },
+} as const;
+
+export async function generateStaticParams(): Promise<
+  { locale: string; slug: string }[]
+> {
   const locales = ["tr", "en"];
   const params: { locale: string; slug: string }[] = [];
 
@@ -71,17 +86,22 @@ export async function generateMetadata({
   const post = posts.find((p) => p.slug === slugPath);
   if (!post) return {};
 
+  const ogImage = `${baseURL}${PROJECT_ICON_MAP[post.slug] || person.avatar}`;
+
   return {
     title: `${post.metadata.title} | ${person.name}`,
     description: post.metadata.summary,
-      openGraph: {
-        title: `${post.metadata.title} | ${person.name}`,
-        description: post.metadata.summary,
-        url: `${baseURL}/${locale}/work/${post.slug}/`,
+    alternates: {
+      canonical: `${baseURL}/${locale}/work/${post.slug}/`,
+    },
+    openGraph: {
+      title: `${post.metadata.title} | ${person.name}`,
+      description: post.metadata.summary,
+      url: `${baseURL}/${locale}/work/${post.slug}/`,
       siteName: person.name,
       images: [
         {
-          url: `${baseURL}${iconMap[post.slug] || person.avatar}`,
+          url: ogImage,
           width: 800,
           height: 600,
           alt: post.metadata.title,
@@ -93,7 +113,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${post.metadata.title} | ${person.name}`,
       description: post.metadata.summary,
-      images: [`${baseURL}${iconMap[post.slug] || person.avatar}`],
+      images: [ogImage],
     },
   };
 }
@@ -109,6 +129,12 @@ function getActionLabel(link: string, isTr: boolean): string {
     return isTr ? "Canlı Web Vitrini" : "Live Web Showcase";
   }
   return isTr ? "GitHub'da İncele" : "View on GitHub";
+}
+
+function getDistributionLabel(link: string): string {
+  if (link.includes("play.google.com")) return "Google Play Store";
+  if (link.includes("github.io")) return "GitHub Pages";
+  return "GitHub";
 }
 
 export default async function Project({
@@ -136,9 +162,50 @@ export default async function Project({
     notFound();
   }
 
-  const icon = iconMap[post.slug];
-  const externalLink = post.metadata.link || defaultLinks[post.slug];
+  const icon = PROJECT_ICON_MAP[post.slug];
+  const platformKey = getProjectPlatform(post.slug);
+  const platformLabel =
+    PLATFORM_LABELS[platformKey][isTr ? "tr" : "en"];
+  const statusEntry = PROJECT_STATUS_MAP[post.slug];
+  const statusLabel = statusEntry
+    ? statusEntry[isTr ? "tr" : "en"]
+    : post.metadata.publishedAt;
+  const externalLink = post.metadata.link || DEFAULT_LINKS[post.slug];
   const actionLabel = externalLink ? getActionLabel(externalLink, isTr) : "";
+  const distributionLabel = externalLink
+    ? getDistributionLabel(externalLink)
+    : "GitHub";
+
+  const specs = [
+    {
+      label: isTr ? "Platform" : "Platform",
+      value: platformLabel,
+    },
+    {
+      label: isTr ? "Durum" : "Status",
+      value: statusLabel,
+    },
+    ...(post.metadata.tag
+      ? [
+          {
+            label: isTr ? "Teknoloji" : "Stack",
+            value: post.metadata.tag,
+          },
+        ]
+      : []),
+    {
+      label: isTr ? "Dağıtım" : "Distribution",
+      value: distributionLabel,
+    },
+    {
+      label: isTr ? "Tarih" : "Updated",
+      value: post.metadata.publishedAt,
+    },
+    {
+      label: isTr ? "Yaklaşım" : "Model",
+      value: isTr ? "AI-Assisted · Reklamsız" : "AI-Assisted · Ad-Free",
+    },
+  ];
 
   return (
     <main className={styles.pageContainer}>
@@ -158,15 +225,21 @@ export default async function Project({
         }}
       />
 
-      {/* Breadcrumb Navigation */}
-      <Link href={`/${locale}/work`} className={styles.breadcrumb}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      <Link href={`/${locale}/work/`} className={styles.breadcrumb}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <polyline points="15 18 9 12 15 6" />
         </svg>
         <span>{isTr ? "Projeler" : "Projects"}</span>
       </Link>
 
-      {/* Project Hero Glass Card */}
       <header className={styles.heroCard}>
         <div className={styles.heroTopRow}>
           <div className={styles.heroLeft}>
@@ -174,8 +247,8 @@ export default async function Project({
               <Image
                 src={icon}
                 alt={post.metadata.title}
-                width={60}
-                height={60}
+                width={64}
+                height={64}
                 className={styles.appIcon}
                 unoptimized
               />
@@ -196,7 +269,15 @@ export default async function Project({
               className={styles.actionBtn}
             >
               <span>{actionLabel}</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                 <polyline points="15 3 21 3 21 9" />
                 <line x1="10" y1="14" x2="21" y2="3" />
@@ -210,13 +291,25 @@ export default async function Project({
         )}
       </header>
 
-      {/* Screenshots Gallery */}
       {post.metadata.images && post.metadata.images.length > 0 && (
-        <section className={styles.screenshotsSection} aria-label={isTr ? "Ekran Görüntüleri" : "Screenshots"}>
+        <section
+          className={styles.screenshotsSection}
+          aria-label={isTr ? "Ekran Görüntüleri" : "Screenshots"}
+        >
+          <span className={styles.sectionEyebrow}>
+            {isTr ? "EKRAN GÖRÜNTÜLERİ" : "GALLERY"}
+          </span>
           <h2 className={styles.screenshotsHeading}>
             {isTr ? "Ekran Görüntüleri" : "Screenshots"}
           </h2>
-          <div className={post.metadata.images.length === 1 ? styles.screenshotsSingle : styles.screenshotsGrid}>
+          <div
+            className={
+              post.metadata.images.length === 1
+                ? styles.screenshotsSingle
+                : styles.screenshotsGrid
+            }
+            data-count={post.metadata.images.length}
+          >
             {post.metadata.images.map((src: string, idx: number) => (
               <a
                 key={src}
@@ -237,17 +330,52 @@ export default async function Project({
         </section>
       )}
 
-      {/* Case Study Content Body */}
-      <article className={styles.articleBody}>
-        <CustomMDX source={post.content} />
-      </article>
+      <div className={styles.contentLayout}>
+        <article className={styles.articleBody}>
+          <CustomMDX source={post.content} />
+        </article>
 
-      {/* Related Projects */}
+        <aside
+          className={styles.specsSidebar}
+          aria-label={isTr ? "Teknik Künye" : "Technical Specs"}
+        >
+          <span className={styles.sectionEyebrow}>
+            {isTr ? "ÖZET" : "SPECS"}
+          </span>
+          <h2 className={styles.specsTitle}>
+            {isTr ? "Teknik Künye" : "Technical Specs"}
+          </h2>
+          <dl className={styles.specsList}>
+            {specs.map((spec) => (
+              <div key={spec.label} className={styles.specRow}>
+                <dt className={styles.specLabel}>{spec.label}</dt>
+                <dd className={styles.specValue}>{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {externalLink && (
+            <a
+              href={externalLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.sidebarActionBtn}
+            >
+              <span>{actionLabel}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </aside>
+      </div>
+
       <section className={styles.relatedSection}>
+        <span className={styles.sectionEyebrow}>
+          {isTr ? "KEŞFETMEYE DEVAM ET" : "MORE PROJECTS"}
+        </span>
         <h2 className={styles.relatedHeading}>
           {isTr ? "Diğer Projeler" : "Other Projects"}
         </h2>
-        <Projects exclude={[post.slug]} range={[2]} locale={locale} />
+        <Projects exclude={[post.slug]} range={[1, 2]} locale={locale} />
       </section>
     </main>
   );

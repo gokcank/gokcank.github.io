@@ -1,81 +1,103 @@
 .container {
   width: 100%;
-  max-width: 860px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 5rem;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+.topBentoRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
 }
 
 .profileCard {
-  background: var(--surface);
+  grid-column: span 7;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(20, 184, 166, 0.1) 0%,
+      transparent 55%
+    ),
+    var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card, 14px);
+  border-radius: var(--radius-card, 16px);
   padding: 2rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow-card);
-  margin-bottom: 2rem;
   display: flex;
-  gap: 2rem;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
 
-  @media (max-width: 640px) {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.5rem;
-    gap: 1.25rem;
-  }
+:global([data-theme="light"]) .profileCard {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(15, 118, 110, 0.08) 0%,
+      transparent 55%
+    ),
+    var(--surface);
+}
+
+.profileHeader {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .avatarWrapper {
   flex-shrink: 0;
-  width: 110px;
-  height: 110px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--border-hover);
-  box-shadow: var(--shadow-card);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-bg);
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
 }
 
 .profileInfo {
-  flex-grow: 1;
+  min-width: 0;
+  flex: 1;
 }
 
 .name {
-  font-size: 1.75rem;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.05rem);
   font-weight: 700;
   color: var(--text-heading);
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
+  letter-spacing: -0.025em;
 }
 
 .roleBadge {
   display: inline-block;
-  font-size: 0.85rem;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent);
   background: var(--accent-bg);
   border: 1px solid var(--border);
-  padding: 4px 12px;
+  padding: 4px 11px;
   border-radius: var(--radius-pill, 9999px);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .metaRow {
   display: flex;
   align-items: center;
   gap: 1rem;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
   flex-wrap: wrap;
-
-  @media (max-width: 640px) {
-    justify-content: center;
-  }
 }
 
 .metaItem {
@@ -90,17 +112,28 @@
   }
 }
 
+.introText {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
 .quoteCard {
+  grid-column: span 5;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card, 14px);
-  padding: 1.75rem 2rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-card, 16px);
+  padding: 2rem;
   box-shadow: var(--shadow-card);
-  margin-bottom: 2rem;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
 
   &::before {
     content: "";
@@ -109,61 +142,106 @@
     top: 0;
     bottom: 0;
     width: 4px;
-    background: var(--accent);
+    background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
   }
 }
 
-.quoteText {
-  font-size: 1.15rem;
+.quoteEyebrow {
+  display: block;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 0.74rem;
   font-weight: 600;
-  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.quoteText {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.45;
   color: var(--text-heading);
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
 }
 
 .poetryText {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-style: italic;
   color: var(--text-muted);
   margin: 0;
 }
 
-.introSection {
-  font-size: 1.05rem;
-  line-height: 1.75;
-  color: var(--text);
-  margin-bottom: 2.5rem;
+.quickLinksRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.quickLinkPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.48rem 0.9rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--surface-hover);
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.sectionEyebrow {
+  display: block;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
 }
 
 .sectionTitle {
-  font-size: 1.35rem;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--text-heading);
-  margin: 0 0 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  margin: 0;
 }
 
 .pillarsGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  margin-bottom: 2.5rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
+  margin-bottom: 2.75rem;
 }
 
 .pillarCard {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card, 14px);
+  border-radius: var(--radius-card, 16px);
   padding: 1.5rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow-card);
   transition: transform 0.2s ease, border-color 0.2s ease;
 
@@ -173,52 +251,66 @@
   }
 }
 
-.pillarIcon {
-  font-size: 1.5rem;
-  margin-bottom: 0.75rem;
+.pillarIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .pillarTitle {
-  font-size: 1.05rem;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.08rem;
   font-weight: 600;
   color: var(--text-heading);
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.55rem;
   line-height: 1.35;
 }
 
 .pillarDesc {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.6;
   color: var(--text);
   margin: 0;
 }
 
 .techSection {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card, 14px);
-  padding: 1.75rem 2rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--shadow-card);
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.75rem;
 }
 
-.techCategory {
-  margin-bottom: 1.25rem;
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
 
-  &:last-child {
-    margin-bottom: 0;
-  }
+.techCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 16px);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
 }
 
 .techCategoryLabel {
-  font-size: 0.8rem;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  margin-bottom: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
 }
 
 .techPills {
@@ -228,46 +320,44 @@
 }
 
 .techPill {
-  font-size: 0.82rem;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 0.78rem;
   font-weight: 500;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: var(--radius-pill, 9999px);
-  background: var(--surface-hover);
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
-  color: var(--text);
-  transition: all 0.2s ease;
+  color: var(--text-heading);
+  transition: border-color 0.2s ease, color 0.2s ease;
 
   &:hover {
     border-color: var(--accent);
     color: var(--accent);
-    transform: translateY(-1px);
   }
 }
 
 .statsSection {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card, 14px);
+  border-radius: var(--radius-card, 16px);
   padding: 1.75rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow-card);
-  margin-bottom: 2rem;
 }
 
 .githubProfileLink {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
+  gap: 0.45rem;
+  font-family: var(--font-code), ui-monospace, monospace;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
-  padding: 4px 10px;
-  border-radius: 8px;
+  padding: 6px 12px;
+  border-radius: 10px;
   background: var(--accent-bg);
   border: 1px solid var(--border);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 
   &:hover {
     background: var(--surface-hover);
@@ -284,36 +374,32 @@
 .nativeStatsGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
+  gap: 0.9rem;
   margin-bottom: 1.5rem;
-
-  @media (max-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-  }
 }
 
 .nativeStatCard {
-  background: var(--surface-hover);
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem 0.75rem;
-  text-align: center;
+  border-radius: 12px;
+  padding: 1rem 0.9rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   transition: transform 0.2s ease, border-color 0.2s ease;
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: var(--accent);
+    transform: translateY(-1px);
+    border-color: var(--border-hover);
   }
 }
 
 .nativeStatValue {
-  font-size: 1.6rem;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--text-heading);
+  line-height: 1.15;
 }
 
 .nativeStatLabel {
@@ -326,13 +412,53 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.25rem;
 
   img {
     max-width: 100%;
     width: 100%;
     height: auto;
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: var(--shadow-card);
+  }
+}
+
+@media (max-width: 900px) {
+  .profileCard,
+  .quoteCard {
+    grid-column: span 12;
+  }
+
+  .pillarsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .techGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1.75rem 1rem 3.5rem;
+  }
+
+  .profileHeader {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .metaRow {
+    justify-content: center;
+  }
+
+  .profileCard,
+  .quoteCard,
+  .statsSection {
+    padding: 1.4rem;
+  }
+
+  .nativeStatsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
   }
 }
