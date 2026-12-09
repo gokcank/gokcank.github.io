@@ -1,6 +1,6 @@
 # Hasan Gökcan KAHRAMAN — Portfolio
 
-Personal bilingual (TR/EN) portfolio website built with **Next.js 16**, **React 19**, and **TypeScript**, combining custom SCSS modules, frosted glassmorphic cards, and Once UI core tokens/primitives.
+Personal bilingual (TR/EN) portfolio website built with **Next.js 16**, **React 19**, **TypeScript**, and custom **SCSS Modules** using the **Gokcan Editorial Bento** design system (`Space Grotesk`, `Inter`, and `JetBrains Mono`).
 
 🌐 **Live Website:** [https://gokcank.github.io](https://gokcank.github.io)
 
@@ -8,12 +8,13 @@ Personal bilingual (TR/EN) portfolio website built with **Next.js 16**, **React 
 
 ## 🚀 Key Features
 
-- **Minimalist Glassmorphic UI:** Custom SCSS modules paired with Once UI core tokens and layout primitives.
+- **Editorial Bento UI:** Zero-framework-lock custom CSS tokens and SCSS Modules with Space Grotesk headings, Inter body copy, and JetBrains Mono metadata.
 - **Bilingual Support (i18n):** Turkish (`/tr/`) and English (`/en/`) localization powered by `next-intl`, plus automatic browser-language detection at `/`.
-- **Dynamic Live Header:** Sticky navigation with real-time `Europe/Istanbul` clock, route-aware active indicators, theme toggle, and locale switcher.
-- **Dual Themes:** Dark mode and light mode following system preference or user selection.
-- **10 Showcase Projects:** Ad-free Android apps, Linux desktop utilities, and interactive web applications with icons, screenshot galleries, and bilingual case studies.
-- **Multi-Platform Identity:** Manifesto, core focus pillars, categorized skill pills, verified metrics, and live GitHub activity stats.
+- **Interactive Platform Filter:** Live client-side filtering across `All`, `Android`, `Linux`, and `Web` categories inside an asymmetric Bento grid.
+- **Dynamic Live Header:** Sticky navigation with real-time `Europe/Istanbul` clock, route-aware active indicators, mobile drawer, theme toggle, and locale switcher.
+- **Dual Themes:** Dark charcoal (`#0B0F14`) default and warm light (`#F7F6F2`) with teal/emerald accents (`#14B8A6` / `#10B981`).
+- **10 Showcase Projects:** Ad-free Android apps, Linux desktop utilities, and interactive web applications with icons, screenshot galleries, technical specs sidebars, and bilingual case studies.
+- **Multi-Platform Identity:** Asymmetric About Bento layout, 3 core focus pillars, categorized toolkit grid, verified metrics, and live GitHub activity stats.
 - **Continuous Deployment:** Automated CI build verification and GitHub Pages static deployment via GitHub Actions.
 
 ---
@@ -23,7 +24,7 @@ Personal bilingual (TR/EN) portfolio website built with **Next.js 16**, **React 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router, Turbopack, Static Export)
 - **Library:** [React 19](https://react.dev/)
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **Styling & UI:** SCSS Modules, CSS Variables & `@once-ui-system/core`
+- **Styling & Typography:** SCSS Modules, Custom CSS Design Tokens & `next/font/google` (`Space Grotesk`, `Inter`, `JetBrains Mono`)
 - **Internationalization:** `next-intl`
 - **Hosting & CI/CD:** GitHub Pages & GitHub Actions
 
