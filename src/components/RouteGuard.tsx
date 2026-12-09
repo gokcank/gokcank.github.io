@@ -29,7 +29,7 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
       const checkRouteEnabled = () => {
         if (!pathname) return false;
 
-        const cleanPathname = pathname.replace(/^\/(tr|en)/, '') || '/';
+        const cleanPathname = pathname.replace(/^\/(tr|en)/, '').replace(/\/+$/, '') || '/';
         console.log("RouteGuard -> pathname:", pathname, "cleanPathname:", cleanPathname);
 
         if (cleanPathname in routes) {

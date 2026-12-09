@@ -71,10 +71,10 @@ export async function generateMetadata({
   return {
     title: `${post.metadata.title} | ${person.name}`,
     description: post.metadata.summary,
-    openGraph: {
-      title: `${post.metadata.title} | ${person.name}`,
-      description: post.metadata.summary,
-      url: `${baseURL}/${locale}/work/${post.slug}`,
+      openGraph: {
+        title: `${post.metadata.title} | ${person.name}`,
+        description: post.metadata.summary,
+        url: `${baseURL}/${locale}/work/${post.slug}/`,
       siteName: person.name,
       images: [
         {
@@ -139,7 +139,7 @@ export default async function Project({
       <Schema
         as="blogPosting"
         baseURL={baseURL}
-        path={`/${locale}${work.path}/${post.slug}`}
+        path={`/${locale}${work.path}/${post.slug}/`}
         title={post.metadata.title}
         description={post.metadata.summary}
         datePublished={post.metadata.publishedAt}
@@ -147,7 +147,7 @@ export default async function Project({
         image={post.metadata.image || `${baseURL}${icon || person.avatar}`}
         author={{
           name: person.name,
-          url: `${baseURL}/${locale}${about.path}`,
+          url: `${baseURL}/${locale}${about.path}/`,
           image: `${baseURL}${person.avatar}`,
         }}
       />

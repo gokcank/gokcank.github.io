@@ -43,7 +43,7 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = "en-GB" })
 export const Header = () => {
   const locale = useLocale();
   const rawPathname = usePathname() ?? "";
-  const pathname = rawPathname.replace(new RegExp(`^/${locale}`), "") || "/";
+  const pathname = rawPathname.replace(new RegExp(`^/${locale}`), "").replace(/\/+$/, "") || "/";
   const t = useTranslations("Navigation");
 
   return (

@@ -12,12 +12,16 @@ import {
 import { Footer, Header, RouteGuard, Providers } from "@/components";
 import { baseURL, fonts, style, dataStyle, home, person } from "@/resources";
 
-export async function generateMetadata() {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const isTr = locale === "tr";
   return Meta.generate({
-    title: home.title,
-    description: home.description,
+    title: isTr ? `${person.name} — Portföy` : `${person.name} — Portfolio`,
+    description: isTr
+      ? "Yapay zeka destekli Android, Linux ve Web geliştirici portföyü."
+      : "AI-Assisted Android, Linux, and Web developer portfolio.",
     baseURL: baseURL,
-    path: home.path,
+    path: `/${locale}/`,
     image: home.image,
   });
 }

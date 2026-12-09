@@ -1,4 +1,4 @@
-import { person } from "@/resources";
+import { baseURL, person } from "@/resources";
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import styles from "./AboutPage.module.scss";
 
@@ -6,9 +6,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'About' });
+  const title = `${t('title')} | ${person.name}`;
+  const description = t('intro');
+  const url = `${baseURL}/${locale}/about/`;
   return {
-    title: `${t('title')} | ${person.name}`,
-    description: t('intro'),
+    title,
+    description,
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title,
+      description,
+      url,
+      images: [`${baseURL}${person.avatar}`],
+    },
   };
 }
 

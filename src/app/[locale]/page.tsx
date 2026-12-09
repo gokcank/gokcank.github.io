@@ -18,11 +18,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'Navigation' });
+  const tHome = await getTranslations({ locale, namespace: 'Home' });
   return Meta.generate({
     title: `${t('home')} | ${person.name}`,
-    description: home.description,
+    description: tHome('headline'),
     baseURL: baseURL,
-    path: home.path,
+    path: `/${locale}/`,
     image: home.image,
   });
 }
@@ -39,13 +40,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Schema
         as="webPage"
         baseURL={baseURL}
-        path={home.path}
+        path={`/${locale}/`}
         title={tHome('headline')}
-        description={home.description}
+        description={tHome('headline')}
         image={`${baseURL}${person.avatar}`}
         author={{
           name: person.name,
-          url: `${baseURL}${about.path}`,
+          url: `${baseURL}/${locale}${about.path}/`,
           image: `${baseURL}${person.avatar}`,
         }}
       />

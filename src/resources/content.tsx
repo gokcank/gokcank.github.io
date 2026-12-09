@@ -52,7 +52,7 @@ const home: Home = {
         </Text>
       </Row>
     ),
-    href: "/work/projects/astroyorum",
+    href: "/work/curalis",
   },
   subline: <></>,
 };

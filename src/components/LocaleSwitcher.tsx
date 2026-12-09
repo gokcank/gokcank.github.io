@@ -12,11 +12,11 @@ export const LocaleSwitcher = () => {
     if (locale === newLocale) return;
     
     // Replace locale prefix or prepend
-    const newPath = pathname.startsWith(`/${locale}`) 
-      ? pathname.replace(`/${locale}`, `/${newLocale}`)
-      : `/${newLocale}${pathname === '/' ? '' : pathname}`;
-    
-    window.location.href = newPath || `/${newLocale}`;
+    const newPath = pathname.startsWith(`/${locale}`)
+      ? pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${newLocale}`)
+      : `/${newLocale}${pathname === '/' ? '/' : pathname}`;
+
+    window.location.href = newPath || `/${newLocale}/`;
   };
 
   return (
