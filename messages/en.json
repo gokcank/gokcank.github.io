@@ -1,22 +1,23 @@
 {
   "Home": {
-    "headline": "I transform ideas into end-to-end Android applications using AI assistants and modern technologies.",
+    "headline": "I transform ideas into end-to-end Android apps, Linux desktop tools, and web projects using AI-Assisted workflows and modern technologies.",
     "featuredProject": "Featured Project",
+    "featuredSectionTitle": "Featured Projects",
     "allProjects": "View All Projects"
   },
   "About": {
     "title": "About",
-    "subtitle": "Vibecoder | Building AI-Powered Mobile Applications",
-    "quote": "I conduct the AI symphony, it writes the code!",
+    "subtitle": "Vibecoder | AI-Assisted Developer (Android · Linux · Web)",
+    "quote": "I shape the product vision and architecture, and build it together with AI assistants!",
     "poetry": "Code is poetry written for machines to execute and humans to understand.",
-    "intro": "Moving beyond traditional software paradigms, I orchestrate AI models like Google Gemini and Claude via Antigravity IDE like a conductor, transforming ideas into polished, high-performance Android applications. The product vision, architectural direction, and user experience are crafted by me, while code synthesis and debugging are accelerated through AI collaboration.",
+    "intro": "Moving beyond traditional development workflows, I orchestrate Google Gemini and Claude through Claude Code and Antigravity IDE like a conductor, turning ideas into ad-free, polished Android apps, Linux desktop tools, and web projects. I lead the product vision, architectural decisions, and user experience, while building, testing, and verifying code together with AI.",
     "pillarsTitle": "3 Core Focus Pillars",
-    "pillar1Title": "Modern Android & Offline-First Architecture",
-    "pillar1Desc": "Building robust, privacy-first mobile foundations with Kotlin, Jetpack Compose, Material 3, and local-first Room databases.",
-    "pillar2Title": "AI Orchestration & Prompt Engineering",
-    "pillar2Desc": "Guiding Google Gemini and Claude models with precision prompts to architect clean systems, debug edge cases, and maintain code quality.",
-    "pillar3Title": "Full Lifecycle & Monetization",
-    "pillar3Desc": "Directing end-to-end Google Play Store publication, Firebase cloud backends, and Google AdMob revenue integrations.",
+    "pillar1Title": "Multi-Platform & Offline-First Architecture",
+    "pillar1Desc": "Building privacy-first Android apps with Kotlin, Jetpack Compose, and Material 3, alongside Linux desktop utilities and web tools with Python/Qt6, Rust, and TypeScript/Canvas.",
+    "pillar2Title": "AI-Assisted Development & Architectural Direction",
+    "pillar2Desc": "Directing Google Gemini and Claude through structured workflows for architecture, debugging, automated testing, and code quality.",
+    "pillar3Title": "Ad-Free, Privacy-First Delivery",
+    "pillar3Desc": "Delivering ad-free, transparent software end-to-end across Google Play Store, GitHub Releases, GitHub Pages, and Linux packaging with user privacy first.",
     "techTitle": "Technologies & Tools",
     "githubStatsTitle": "Live GitHub Activity & Stats",
     "languages": {
@@ -28,5 +29,8 @@
     "home": "Home",
     "about": "About",
     "work": "Work"
+  },
+  "Footer": {
+    "allRightsReserved": "All rights reserved."
   }
 }

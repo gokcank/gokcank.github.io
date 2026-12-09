@@ -1,7 +1,11 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { person, social } from "@/resources";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
+  const t = useTranslations("Footer");
   const currentYear = new Date().getFullYear();
 
   const renderIcon = (name: string) => {
@@ -33,7 +37,7 @@ export const Footer = () => {
     <footer className={styles.footerWrapper}>
       <div className={styles.footerContainer}>
         <p className={styles.copyright}>
-          © {currentYear} <strong>{person.name}</strong> • All rights reserved.
+          © {currentYear} <strong>{person.name}</strong> • {t("allRightsReserved")}
         </p>
 
         <ul className={styles.socialList}>

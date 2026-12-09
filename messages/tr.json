@@ -1,22 +1,23 @@
 {
   "Home": {
-    "headline": "Yapay zeka asistanları (AI-Assisted) ve modern teknolojiler kullanarak fikirleri uçtan uca Android uygulamalarına dönüştürüyorum.",
+    "headline": "Yapay zeka asistanları (AI-Assisted) ve modern teknolojilerle fikirleri uçtan uca Android uygulamalarına, Linux masaüstü araçlarına ve web projelerine dönüştürüyorum.",
     "featuredProject": "Öne Çıkan Proje",
+    "featuredSectionTitle": "Öne Çıkan Projeler",
     "allProjects": "Tüm Projeleri Gör"
   },
   "About": {
     "title": "Hakkında",
-    "subtitle": "Vibecoder | Yapay Zeka Destekli Mobil Uygulama Mimarı",
-    "quote": "Yapay zeka senfonisini ben yönetiyorum, kodları o yazıyor!",
-    "poetry": "Code is poetry written for machines to execute and humans to understand.",
-    "intro": "Geleneksel yazılım süreçlerinin ötesine geçerek; Google Gemini, Antigravity IDE ve yapay zeka modellerini bir orkestra şefi gibi yönetiyor, fikirleri modern ve yüksek performanslı Android uygulamalarına dönüştürüyorum. Ürün vizyonu, mimari kurgu ve kullanıcı deneyimi tarafımdan tasarlanırken; kodlama ve optimizasyon süreçleri AI ile birlikte hayata geçiriliyor.",
+    "subtitle": "Vibecoder | AI-Assisted Geliştirici (Android · Linux · Web)",
+    "quote": "Ürün vizyonunu ve mimariyi ben kurguluyorum, yapay zeka asistanlarıyla birlikte hayata geçiriyorum!",
+    "poetry": "Kod, makinelerin çalıştırması ve insanların anlaması için yazılmış bir şiirdir.",
+    "intro": "Geleneksel geliştirme sınırlarının ötesine geçerek; Google Gemini ve Claude modellerini Claude Code ve Antigravity IDE üzerinden bir orkestra şefi gibi yönlendiriyor, fikirleri reklamsız ve yüksek kaliteli Android uygulamalarına, Linux masaüstü araçlarına ve web projelerine dönüştürüyorum. Ürün vizyonu, mimari kararlar ve kullanıcı deneyimi tarafımdan şekillendirilirken; kodlama, test ve doğrulama süreçleri yapay zeka ile birlikte yürütülüyor.",
     "pillarsTitle": "3 Çekirdek Odak Alanı",
-    "pillar1Title": "Modern Android & Offline-First Mimari",
-    "pillar1Desc": "Kotlin, Jetpack Compose, Material 3 ve Room DB kullanarak güvenli, gizlilik odaklı ve çevrimdışı çalışan sağlam mobil temeller inşa ediyorum.",
-    "pillar2Title": "AI Yönetimi & Prompt Mühendisliği",
-    "pillar2Desc": "Karmaşık mimarileri kurgulamak, mantık hatalarını çözmek ve temiz kod üretmek için Google Gemini ve Claude modellerini ileri seviye yönergelerle yönlendiriyorum.",
-    "pillar3Title": "Tam Yaşam Döngüsü & Monetizasyon",
-    "pillar3Desc": "Google Play Store yayın süreçleri, Firebase bulut servisleri ve Google AdMob reklam gelir modellerini uçtan uca yönetiyorum.",
+    "pillar1Title": "Çok Platformlu & Çevrimdışı Odaklı Mimari",
+    "pillar1Desc": "Kotlin, Jetpack Compose ve Material 3 ile Android uygulamaları; Python/Qt6, Rust ve TypeScript/Canvas ile Linux masaüstü ve web araçları inşa ediyorum.",
+    "pillar2Title": "AI-Assisted Geliştirme & Mimari Yönetim",
+    "pillar2Desc": "Mimari kurgu, hata ayıklama, test otomasyonu ve kod kalitesi süreçlerinde Google Gemini ve Claude modellerini yapılandırılmış iş akışlarıyla yönetiyorum.",
+    "pillar3Title": "Reklamsız, Gizlilik Odaklı Yayınlama",
+    "pillar3Desc": "Google Play Store, GitHub Releases, GitHub Pages ve Linux paket dağıtımı süreçlerini reklamsız, şeffaf ve kullanıcı gizliliğini koruyan bir yaklaşımla uçtan uca yönetiyorum.",
     "techTitle": "Teknolojiler & Araç Seti",
     "githubStatsTitle": "Canlı GitHub İstatistikleri",
     "languages": {
@@ -28,5 +29,8 @@
     "home": "Ana Sayfa",
     "about": "Hakkında",
     "work": "Projeler"
+  },
+  "Footer": {
+    "allRightsReserved": "Tüm hakları saklıdır."
   }
 }

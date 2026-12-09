@@ -33,8 +33,8 @@ const home: Home = {
   image: person.avatar,
   label: "Home",
   title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as an AI-Assisted Developer`,
-  headline: <>Yapay zeka asistanları (AI-Assisted) ve modern teknolojiler kullanarak fikirleri uçtan uca Android uygulamalarına dönüştürüyorum.</>,
+  description: "AI-Assisted Android, Linux, and Web developer portfolio",
+  headline: <>Yapay zeka asistanları (AI-Assisted) ve modern teknolojilerle fikirleri uçtan uca Android uygulamalarına, Linux masaüstü araçlarına ve web projelerine dönüştürüyorum.</>,
   featured: {
     display: true,
     title: (
@@ -112,10 +112,11 @@ const about: About = {
         images: [],
       },
       {
-        title: "Firebase & AdMob Integration",
+        title: "Ad-Free Delivery & Cloud",
         description: <></>,
         tags: [
-          { name: "Firebase", icon: "fire" },
+          { name: "Google Play", icon: "android" },
+          { name: "Supabase", icon: "layers" },
         ],
         images: [],
       },
@@ -127,7 +128,7 @@ const work: Work = {
   path: "/work",
   label: "Work",
   title: `Projects – ${person.name}`,
-  description: `AI-Assisted Android projects by ${person.name}`,
+  description: `AI-Assisted Android, Linux, and Web projects by ${person.name}`,
 };
 
 export { person, social, home, about, work };

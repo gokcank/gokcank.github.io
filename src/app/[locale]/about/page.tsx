@@ -1,4 +1,5 @@
 import { baseURL, person } from "@/resources";
+import { getPosts } from "@/utils/utils";
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import styles from "./AboutPage.module.scss";
 
@@ -29,22 +30,29 @@ export default async function About({ params }: { params: Promise<{ locale: stri
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'About' });
 
+  let projectCount = 0;
+  try {
+    projectCount = getPosts(["src", "app", "[locale]", "work", "projects", locale]).length;
+  } catch {
+    projectCount = 0;
+  }
+
   const techCategories = [
     {
       label: locale === "tr" ? "Mobil Geliştirme" : "Mobile Development",
-      pills: ["Kotlin", "Android Native", "Jetpack Compose", "Material 3", "Room DB", "Coroutines & Flow", "Hilt DI"],
+      pills: ["Kotlin", "Android Native", "Jetpack Compose", "Material 3", "Navigation 3", "Room DB", "DataStore", "Hilt DI", "ML Kit", "Coroutines & Flow"],
+    },
+    {
+      label: locale === "tr" ? "Web & Masaüstü" : "Web & Desktop",
+      pills: ["Next.js", "React", "TypeScript", "Canvas 2D", "Python", "Qt6 / PySide6", "Tauri", "Rust", "Linux"],
     },
     {
       label: locale === "tr" ? "Yapay Zeka & Geliştirme Araçları" : "AI & Development Tools",
-      pills: ["Google Gemini", "Claude AI", "Prompt Engineering", "Antigravity IDE", "Git & GitHub Actions"],
+      pills: ["Google Gemini", "Claude AI", "Claude Code", "Antigravity IDE", "Prompt Engineering", "Git & GitHub Actions", "Vitest"],
     },
     {
-      label: locale === "tr" ? "Masaüstü & Sistem Araçları" : "Desktop & System Utilities",
-      pills: ["Tauri", "Rust", "Python", "Qt6 / PySide6", "Linux", "SatcoDX (.sdx)"],
-    },
-    {
-      label: locale === "tr" ? "Bulut, Yayın & Monetizasyon" : "Cloud, Store & Monetization",
-      pills: ["Google Play Console", "Firebase", "Google AdMob", "Offline-First Sync", "app-ads.txt"],
+      label: locale === "tr" ? "Bulut, Gizlilik & Yayın" : "Cloud, Privacy & Delivery",
+      pills: ["Google Play Store", "Supabase", "Firebase Analytics", "GitHub Releases", "GitHub Pages", "Offline-First Sync", "Ad-Free Design"],
     },
   ];
 
@@ -158,20 +166,20 @@ export default async function About({ params }: { params: Promise<{ locale: stri
         {/* Native Stat Metrics */}
         <div className={styles.nativeStatsGrid}>
           <div className={styles.nativeStatCard}>
-            <span className={styles.nativeStatValue}>14</span>
-            <span className={styles.nativeStatLabel}>{locale === "tr" ? "Açık Kaynak Repo" : "Public Repos"}</span>
+            <span className={styles.nativeStatValue}>17</span>
+            <span className={styles.nativeStatLabel}>{locale === "tr" ? "Herkese Açık Repo" : "Public Repos"}</span>
           </div>
           <div className={styles.nativeStatCard}>
-            <span className={styles.nativeStatValue}>5</span>
+            <span className={styles.nativeStatValue}>4</span>
             <span className={styles.nativeStatLabel}>{locale === "tr" ? "Play Store Uygulaması" : "Play Store Apps"}</span>
           </div>
           <div className={styles.nativeStatCard}>
-            <span className={styles.nativeStatValue}>8+</span>
-            <span className={styles.nativeStatLabel}>{locale === "tr" ? "Aktif Proje" : "Featured Projects"}</span>
+            <span className={styles.nativeStatValue}>{projectCount}</span>
+            <span className={styles.nativeStatLabel}>{locale === "tr" ? "Vitrin Projesi" : "Showcase Projects"}</span>
           </div>
           <div className={styles.nativeStatCard}>
             <span className={styles.nativeStatValue}>100%</span>
-            <span className={styles.nativeStatLabel}>{locale === "tr" ? "Açık Kaynak & Şeffaf" : "Open Source"}</span>
+            <span className={styles.nativeStatLabel}>{locale === "tr" ? "Reklamsız Play Uygulaması" : "Ad-Free Play Apps"}</span>
           </div>
         </div>
 

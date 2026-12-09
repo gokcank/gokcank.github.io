@@ -55,9 +55,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <div style={{ width: "100%", maxWidth: 900, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 1rem 1rem", borderBottom: "1px solid var(--border)", marginBottom: "1.5rem" }}>
           <h2 style={{ fontSize: "1.35rem", fontWeight: 600, margin: 0, color: "var(--text-heading)" }}>
-            {tHome('allProjects')}
+            {tHome('featuredSectionTitle')}
           </h2>
-          <a href={`/${locale}/work`} style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}>
+          <a href={`/${locale}/work/`} style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}>
             {locale === "tr" ? "Tümünü Gör →" : "View All →"}
           </a>
         </div>
