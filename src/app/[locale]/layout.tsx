@@ -5,7 +5,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 
 import { Footer, Header } from "@/components";
-import { baseURL, fonts, home, person } from "@/resources";
+import { baseURL, home, person } from "@/resources";
+import { fonts } from "@/resources/fonts";
 
 export async function generateMetadata({
   params,
