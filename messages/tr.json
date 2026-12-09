@@ -2,8 +2,18 @@
   "Home": {
     "headline": "Yapay zeka asistanları (AI-Assisted) ve modern teknolojilerle fikirleri uçtan uca Android uygulamalarına, Linux masaüstü araçlarına ve web projelerine dönüştürüyorum.",
     "featuredProject": "Öne Çıkan Proje",
+    "featuredBadge": "Öne Çıkan Proje · Fake Hunter v1.1.0",
+    "roleLine": "Vibecoder · AI-Assisted Geliştirici (Android · Linux · Web)",
+    "sectionEyebrow": "SEÇİLİ ÇALIŞMALAR",
     "featuredSectionTitle": "Öne Çıkan Projeler",
-    "allProjects": "Tüm Projeleri Gör"
+    "viewAll": "Tümünü Gör",
+    "allProjects": "Tüm Projeleri Gör",
+    "stats": {
+      "playStore": "Play Store Uygulaması",
+      "showcase": "Vitrin Projesi",
+      "publicRepos": "Açık Kaynak Repo",
+      "adFree": "Reklamsız Play"
+    }
   },
   "About": {
     "title": "Hakkında",

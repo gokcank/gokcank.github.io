@@ -2,8 +2,18 @@
   "Home": {
     "headline": "I transform ideas into end-to-end Android apps, Linux desktop tools, and web projects using AI-Assisted workflows and modern technologies.",
     "featuredProject": "Featured Project",
+    "featuredBadge": "Featured Project · Fake Hunter v1.1.0",
+    "roleLine": "Vibecoder · AI-Assisted Developer (Android · Linux · Web)",
+    "sectionEyebrow": "SELECTED WORK",
     "featuredSectionTitle": "Featured Projects",
-    "allProjects": "View All Projects"
+    "viewAll": "View All",
+    "allProjects": "View All Projects",
+    "stats": {
+      "playStore": "Play Store Apps",
+      "showcase": "Showcase Projects",
+      "publicRepos": "Public Repos",
+      "adFree": "Ad-Free Play Apps"
+    }
   },
   "About": {
     "title": "About",

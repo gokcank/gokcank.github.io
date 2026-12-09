@@ -1,3 +1,4 @@
+import classNames from "classnames";
 import { getPosts } from "@/utils/utils";
 import { ProjectCard } from "@/components";
 import styles from "./Projects.module.scss";
@@ -19,6 +20,7 @@ interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
   locale?: string;
+  spotlightFirst?: boolean;
 }
 
 const iconMap: Record<string, string> = {
@@ -47,15 +49,20 @@ const PROJECT_ORDER = [
   "notesassistant",
 ];
 
-export function Projects({ range, exclude, locale = "en" }: ProjectsProps) {
+export function Projects({
+  range,
+  exclude,
+  locale = "en",
+  spotlightFirst = false,
+}: ProjectsProps) {
   let allProjects: ProjectPost[] = [];
-  
+
   try {
     allProjects = getPosts(["src", "app", "[locale]", "work", "projects", locale]);
   } catch {
     // fallback
   }
-  
+
   if (!allProjects || allProjects.length === 0) {
     try {
       allProjects = getPosts(["src", "app", "[locale]", "work", "projects", "en"]);
@@ -74,7 +81,10 @@ export function Projects({ range, exclude, locale = "en" }: ProjectsProps) {
     if (idxA !== -1 && idxB !== -1) return idxA - idxB;
     if (idxA !== -1) return -1;
     if (idxB !== -1) return 1;
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    return (
+      new Date(b.metadata.publishedAt).getTime() -
+      new Date(a.metadata.publishedAt).getTime()
+    );
   });
 
   const displayedProjects = range
@@ -83,20 +93,50 @@ export function Projects({ range, exclude, locale = "en" }: ProjectsProps) {
 
   return (
     <div className={styles.projectsWrapper}>
-      <div className={styles.projectsGrid}>
-        {displayedProjects.map((post) => (
-          <ProjectCard
-            key={post.slug}
-            href={`/${locale}/work/${post.slug}`}
-            title={post.metadata.title}
-            description={post.metadata.summary}
-            tag={post.metadata.tag}
-            link={post.metadata.link}
-            icon={iconMap[post.slug]}
-            caseStudyLabel={locale === "tr" ? "Detayları İncele" : "Read case study"}
-            viewProjectLabel={locale === "tr" ? "Projeyi Gör" : "View project"}
-          />
-        ))}
+      <div
+        className={classNames(
+          spotlightFirst ? styles.projectsGridBento : styles.projectsGrid,
+        )}
+      >
+        {displayedProjects.map((post, index) => {
+          const isSpotlight =
+            spotlightFirst && index === 0 && post.slug === "fake-hunter";
+
+          return (
+            <ProjectCard
+              key={post.slug}
+              href={`/${locale}/work/${post.slug}/`}
+              title={post.metadata.title}
+              description={post.metadata.summary}
+              tag={post.metadata.tag}
+              link={post.metadata.link}
+              icon={iconMap[post.slug]}
+              caseStudyLabel={
+                locale === "tr" ? "Detayları İncele" : "Read case study"
+              }
+              viewProjectLabel={locale === "tr" ? "Projeyi Gör" : "View project"}
+              featured={isSpotlight}
+              eyebrow={
+                isSpotlight
+                  ? locale === "tr"
+                    ? "ÖNE ÇIKAN · ANDROID"
+                    : "SPOTLIGHT · ANDROID"
+                  : undefined
+              }
+              highlights={
+                isSpotlight
+                  ? locale === "tr"
+                    ? ["Sıfır İnternet İzni", "Çift Varyant", "CRC32 Doğrulama"]
+                    : [
+                        "Zero Internet Permission",
+                        "Dual Variants",
+                        "CRC32 Verification",
+                      ]
+                  : undefined
+              }
+            />
+          );
+        })}
       </div>
     </div>
   );

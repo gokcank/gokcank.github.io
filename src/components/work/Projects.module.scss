@@ -1,8 +1,7 @@
 .projectsWrapper {
   width: 100%;
-  max-width: 900px;
+  max-width: 100%;
   margin: 0 auto 3rem;
-  padding: 0 1rem;
 }
 
 .projectsGrid {
@@ -11,8 +10,43 @@
   gap: 1.25rem;
 }
 
+.projectsGridBento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.25rem;
+
+  > *:nth-child(1) {
+    grid-column: span 4;
+  }
+
+  > *:nth-child(2) {
+    grid-column: span 2;
+  }
+
+  > *:nth-child(n + 3) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .projectsGridBento {
+    grid-template-columns: repeat(2, 1fr);
+
+    > * {
+      grid-column: span 1 !important;
+    }
+  }
+}
+
 @media (max-width: 720px) {
   .projectsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .projectsGridBento {
     grid-template-columns: 1fr;
     gap: 1rem;
   }

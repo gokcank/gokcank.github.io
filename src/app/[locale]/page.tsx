@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { home, about, person, baseURL } from "@/resources";
 import { Hero, JsonLd } from "@/components";
 import { Projects } from "@/components/work/Projects";
+import { getPosts } from "@/utils/utils";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import styles from "./HomePage.module.scss";
 
 export async function generateMetadata({
   params,
@@ -50,8 +53,25 @@ export default async function Home({
   const tHome = await getTranslations({ locale, namespace: "Home" });
   const tAbout = await getTranslations({ locale, namespace: "About" });
 
+  let projectCount = 10;
+  try {
+    const posts = getPosts(["src", "app", "[locale]", "work", "projects", locale]);
+    if (posts.length > 0) {
+      projectCount = posts.length;
+    }
+  } catch {
+    // keep default fallback count
+  }
+
+  const statsLabels = {
+    playStore: tHome("stats.playStore"),
+    showcase: tHome("stats.showcase"),
+    publicRepos: tHome("stats.publicRepos"),
+    adFree: tHome("stats.adFree"),
+  };
+
   return (
-    <div style={{ maxWidth: "var(--container-max)", margin: "0 auto", padding: "1rem 1.5rem 4rem" }}>
+    <div className={styles.pageContainer}>
       <JsonLd
         as="webPage"
         baseURL={baseURL}
@@ -68,33 +88,34 @@ export default async function Home({
       <Hero
         locale={locale}
         headline={tHome("headline")}
+        roleLine={tHome("roleLine")}
         allProjectsLabel={tHome("allProjects")}
         aboutLabel={tAbout("title")}
-        featuredProjectLabel={home.featured.display ? tHome("featuredProject") : undefined}
-        featuredProjectHref={home.featured.display ? home.featured.href : undefined}
+        projectCount={projectCount}
+        statsLabels={statsLabels}
+        featuredProjectLabel={
+          home.featured.display ? tHome("featuredBadge") : undefined
+        }
+        featuredProjectHref={
+          home.featured.display ? home.featured.href : undefined
+        }
       />
-      <section style={{ width: "100%", maxWidth: 960, margin: "0 auto" }}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            padding: "0 0 1rem",
-            borderBottom: "1px solid var(--border)",
-            marginBottom: "1.5rem",
-          }}
-        >
-          <h2 style={{ fontSize: "1.35rem", fontWeight: 600, margin: 0, color: "var(--text-heading)" }}>
-            {tHome("featuredSectionTitle")}
-          </h2>
-          <a
-            href={`/${locale}/work/`}
-            style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--accent)", textDecoration: "none" }}
-          >
-            {locale === "tr" ? "Tümünü Gör →" : "View All →"}
-          </a>
+      <section className={styles.showcaseSection}>
+        <div className={styles.sectionHeader}>
+          <div>
+            <span className={styles.sectionEyebrow}>
+              {tHome("sectionEyebrow")}
+            </span>
+            <h2 className={styles.sectionTitle}>
+              {tHome("featuredSectionTitle")}
+            </h2>
+          </div>
+          <Link href={`/${locale}/work/`} className={styles.viewAllLink}>
+            <span>{tHome("viewAll")}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
-        <Projects range={[1, 6]} locale={locale} />
+        <Projects range={[1, 6]} locale={locale} spotlightFirst />
       </section>
     </div>
   );
