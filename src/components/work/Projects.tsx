@@ -24,7 +24,7 @@ interface ProjectsProps {
 const iconMap: Record<string, string> = {
   curalis: "/images/projects/curalis.png",
   nucleus: "/images/projects/nucleus.png",
-  satsort: "/images/projects/satsort.svg",
+  satsort: "/images/projects/satsort.png",
   triviaquiz: "/images/projects/triviaquiz.png",
   notesassistant: "/images/projects/notesassistant.png",
   astroyorum: "/images/projects/astroyorum.png",

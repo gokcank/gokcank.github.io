@@ -1,24 +1,23 @@
 ---
 title: "TriviaQuiz"
-publishedAt: "2026-07-15"
-summary: "13 kategoride 26.000'den fazla soru içeren, çevrimdışı ve yapay zeka destekli Türkçe bilgi yarışması oyunu."
+publishedAt: "2026-12-08"
+summary: "13 kategoride 433 soru, 2 kişilik Pass & Play modu, günlük meydan okuma ve Play Games liderlik tabloları sunan çevrimdışı ve reklamsız Türkçe bilgi yarışması (v1.2.2)."
 tag: "Kotlin • Compose"
 link: "https://play.google.com/store/apps/details?id=com.gokcank.triviaquiz"
 ---
 
 ## Proje Genel Bakışı
 
-**TriviaQuiz**, geniş bir genel kültür havuzuna sahip, internet bağlantısı gerektirmeyen (offline-first) ve yapay zeka ile doğrulanmış 26.000'den fazla soru barındıran kapsamlı bir Türkçe bilgi yarışmasıdır. Google Play Games Services entegrasyonu sayesinde oyuncuların başarımlarını ve liderlik sıralamalarını takip etmelerine olanak tanır.
+**TriviaQuiz**, Google Play'de **v1.2.2** sürümüyle tamamen **reklamsız** olarak yayında olan, çevrimdışı öncelikli Türkçe bilgi yarışmasıdır. 13 kategoride derlenmiş **433 soruyu** cihaz içinde barındırır; tek kişilik yarışların yanı sıra aynı cihazda 2 kişilik düello imkanı sunar.
 
 ### Mimari & Teknik Tasarım
 
-- **Uygulama Mimarisi:** Clean Architecture, Single Activity prensibi ve MVI (Model-View-Intent) akışı ile yüksek kararlılık.
-- **Kullanıcı Arayüzü:** Akıcı geçişler, soru geri sayım sayaçları ve dinamik görsel temalar için saf **Jetpack Compose**.
-- **Yüksek Performanslı Soru Motoru:** 26.000+ soruluk devasa veritabanı, optimize edilmiş SQLite ve Room DB üzerinde milisaniyeler içinde sorgulanır.
-- **Google Play Games Entegrasyonu:** Küresel liderlik tabloları ve kategoriye özel kilit açılabilir başarımlar.
+- **Çevrimdışı Soru & İlerleme Altyapısı:** JSON formatındaki soru seti `kotlinx.serialization` ile yüklenir; skor, seri ve XP ilerlemesi **DataStore** üzerinde tutulur.
+- **Modern Jetpack Compose Arayüzü:** **Kotlin**, **Material 3** ve **Navigation 3** ile akıcı ekran geçişleri, animasyonlu geri sayım sayaçları ve temalar.
+- **Google Play Games v2:** Küresel liderlik tabloları ve başarımlarla çevrimiçi rekabet desteği.
 
-### Öne Çıkan Yetenekler
+### Öne Çıkan Özellikler
 
-1. **13 Zengin Kategori:** Tarih, Coğrafya, Sinema, Bilim, Edebiyat, Spor ve daha fazlası.
-2. **Çevrimdışı Oynanabilirlik:** İnternet erişimi olmadan metroda, uçakta ve her yerde kesintisiz oyun deneyimi.
-3. **Zaman Karşı Yarış & Joker Sistemi:** Yarı yarıya, pas geçme ve ek süre gibi interaktif joker mekanizmaları.
+1. **13 Kategoride 433 Özgün Soru:** Tarih, Coğrafya, Bilim, Edebiyat, Sinema, Spor ve daha birçok alanda internetsiz oynanabilir içerik.
+2. **2 Kişilik Pass & Play Modu:** Aynı telefon üzerinde arkadaşlarla karşılıklı sıra tabanlı bilgi yarışması.
+3. **Günlük Meydan Okuma & XP Sistemi:** Her gün yenilenen özel görevler, seviye sistemi ve stratejik joker hakları.

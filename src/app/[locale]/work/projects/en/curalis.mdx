@@ -1,25 +1,24 @@
 ---
 title: "Curalis"
-publishedAt: "2026-07-20"
-summary: "Privacy-first, local-first intelligent medication and personal health tracking Android application built with Jetpack Compose."
+publishedAt: "2026-12-07"
+summary: "Local-first personal medication and health tracker with TİTCK drug lookup, vitals logging, and optional encrypted backups (v1.11.1)."
 tag: "Kotlin • Compose"
 link: "https://github.com/gokcank/Curalis"
 ---
 
 ## Project Overview
 
-**Curalis** is a modern Android application engineered to help individuals manage their medications, dosage schedules, and health metrics with uncompromising privacy. Built entirely on an offline-first foundation, it keeps all sensitive health records encrypted locally on the device without ever transmitting data to third-party cloud servers.
+**Curalis** is a local-first personal medication and health tracking Android application designed around uncompromising privacy. Distributed directly via GitHub Releases (**v1.11.1**) as a sideloadable APK, its source code is public (all rights reserved).
 
 ### Architecture & Technical Design
 
-- **Modern Android Architecture:** Rooted in Clean Architecture and MVVM design patterns for testability and maintainability.
-- **User Experience:** Fluid animations, dynamic theming, and Material 3 design built with pure **Jetpack Compose**.
-- **Local Data Storage:** Encrypted relational storage using **Room DB** (SQLite) directly on the client device.
-- **Background Scheduling:** Resilient, battery-friendly reminders powered by **WorkManager** and exact AlarmManager APIs.
+- **Modern Android Architecture:** Built with **Kotlin**, **Jetpack Compose**, and **Material 3** (redesigned bottom-bar navigation and light-gradient theme) following Clean Architecture and MVVM.
+- **Dependency Injection & Local Persistence:** Modular dependency graph via **Hilt** and local relational storage with **Room DB**.
+- **Reliable Reminder Engine:** Resilient scheduling via **WorkManager** and **AlarmManager**, paired with custom notification sound channels and text-to-speech (TTS) alerts.
 
 ### Key Capabilities
 
-1. **Intelligent Medication Schedule:** Complex dosage intervals, custom cycle recurring hours, and flexible intake routines.
-2. **Personal Health Journal:** Track blood pressure, glucose levels, heart rate, and symptoms with visual trend analytics.
-3. **Refill & Inventory Warnings:** Early alerts for critical supply depletion.
-4. **Absolute Zero Data Collection:** No analytics, telemetries, or trackers; your medical records remain strictly private.
+1. **Flexible Schedules & Treatment Groups:** Complex dosage cycles, treatment grouping, pause/archive workflows, and low-stock refill alerts.
+2. **TİTCK Drug Dictionary & Barcode Scan:** Built-in TİTCK medication reference search and barcode scanning for quick entry.
+3. **Health Journal & PDF Reports:** Track blood pressure, glucose, heart rate, and symptoms with exportable PDF reports.
+4. **Optional Encrypted Backups:** Zero analytics or trackers; optional automated encrypted backups to local storage (SAF) or Google Drive (`appDataFolder`).

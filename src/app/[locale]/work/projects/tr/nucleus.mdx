@@ -1,23 +1,23 @@
 ---
 title: "Project Nucleus"
-publishedAt: "2026-07-10"
-summary: "Rust ve modern web teknolojileri ile geliştirilen, hafif ve modüler Linux masaüstü kontrol merkezi."
-tag: "Rust • TypeScript"
+publishedAt: "2026-08-07"
+summary: "Arşivlendi (v1.0.0) — Tauri v2, Rust ve React/TypeScript ile geliştirilmiş, 16 bileşenli modüler Linux kontrol merkezi paneli ve çift dilli tanıtım sitesi."
+tag: "Tauri • Rust • Arşivlendi"
 link: "https://gokcank.github.io/Nucleus/"
 ---
 
 ## Proje Genel Bakışı
 
-**Project Nucleus**, Linux masaüstü ortamları için tasarlanmış yüksek performanslı, modüler ve zarif bir sistem yönetim ve kontrol merkezidir. Sistem çekirdeğiyle doğrudan konuşan hafif Rust arka ucu sayesinde minimum kaynak tüketirken, modern cam panel dokulu web arayüzü ile üstün bir kullanıcı deneyimi sunar.
+**Project Nucleus**, Linux masaüstü ortamları için tasarlanmış, **16 özelleştirilebilir bileşene** sahip modüler ve yüzer bir sistem kontrol panelidir (**v1.0.0**). Proje kodu **arşivlenmiş** olup, yerel masaüstü tema ve vurgu rengi uyumunu sağlamak amacıyla yerini doğal Rust + GTK4 tabanlı yeni bir yeniden yazım çalışmasına (**Glint**) bırakmıştır.
 
 ### Mimari & Teknik Tasarım
 
-- **Çekirdek Motor (Rust):** Sistem çağrıları, donanım sensörleri (CPU, RAM, sıcaklık, fan hızları) ve süreç yönetimini sıfır bellek sızıntısıyla yürüten yerel Rust altyapısı.
-- **Arayüz Katmanı (TypeScript & Web):** Modern cam panel (`glassmorphism`), CSS değişkenleri ve akıcı mikro-animasyonlar.
-- **IPC / Veri Köprüsü:** Çekirdek ile arayüz arasında düşük gecikmeli, güvenli yerel soket iletişimi.
+- **Hibrit Masaüstü Mimarisi:** **Tauri v2** ve **Rust** (`zbus`, `ashpd`, `sysinfo`) sistem arka ucu ile **React 19**, **TypeScript**, **Vite** ve **Tailwind CSS v4** arayüzü.
+- **Sürükle-Bırak Yerleşim:** `@dnd-kit` tabanlı yeniden boyutlandırılabilir ve sıralanabilir kart ızgarası.
+- **Çift Dilli Tanıtım & ADR Sitesi:** Projenin mimari kararlarını (ADR) ve yol haritasını belgeleyen canlı web vitrini.
 
-### Öne Çıkan Yetenekler
+### Öne Çıkan Özellikler
 
-1. **Canlı Donanım İzleme:** Gerçek zamanlı işlemci yükü, bellek dağılımı, depolama ve ağ trafiği monitörü.
-2. **Hızlı Sistem Eylemleri:** Tek tıkla güç yönetimi, profil geçişleri (performans / güç tasarrufu) ve ses/ekran denetimleri.
-3. **Modüler Genişletilebilirlik:** Kullanıcıların kendi ihtiyaçlarına göre yeni araç ve widget ekleyebileceği esnek mimari.
+1. **16 Modüler Sistem Bileşeni:** CPU, RAM, Pil, Disk, Donanım telemetrisi, Pano Geçmişi, Renk Seçici, Hava Durumu, Pomodoro ve Hızlı Notlar gibi kartlar.
+2. **Özelleştirilebilir Panel Düzeni:** Kullanıcıların ihtiyaçlarına göre aktif kartları seçip sıralayabildiği cam görünümlü (glassmorphic) arayüz.
+3. **Belgelenmiş Mimari Geçmiş:** Tasarım kararlarının ve öğrenimlerin açık kaynak ADR kayıtlarıyla paylaşılması.

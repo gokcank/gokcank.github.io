@@ -1,24 +1,23 @@
 ---
 title: "AstroYorum"
-publishedAt: "2026-06-27"
-summary: "AI-powered Astrology, Natal Chart, and Tarot application for Android built with Kotlin and Jetpack Compose."
+publishedAt: "2026-12-07"
+summary: "Ad-free Turkish AI-assisted astrology and tarot app featuring daily horoscopes, 3-card tarot spreads, natal chart wheel, and moon phase tracking (v1.1.4)."
 tag: "Kotlin • Compose"
 link: "https://play.google.com/store/apps/details?id=com.gokcank.astroyorum"
 ---
 
 ## Project Overview
 
-**AstroYorum** blends astronomical calculations with modern artificial intelligence to deliver an immersive astrology and divination experience. From complex natal birth chart calculations to daily horoscopes and interactive tarot spreads, it provides rich, personalized cosmic guidance.
+**AstroYorum** is an AI-assisted Turkish astrology and tarot application live on Google Play (**v1.1.4**) and completely **ad-free**. It combines structured daily horoscopes, interactive tarot spreads, and a visual natal chart wheel in a clean mobile experience.
 
 ### Architecture & Technical Design
 
-- **UI & Animations:** Pure **Jetpack Compose** interface styled with cosmic visual themes and responsive dark mode palettes.
-- **Natal Chart Computation:** Deterministic planetary calculations mapping exact celestial coordinates based on birth time and location.
-- **Cloud Infrastructure:** Integrated with Firebase Firestore and Authentication for secure cross-device profile synchronization.
-- **Monetization Architecture:** Non-intrusive AdMob banner and rewarded video ad integration conforming to Google Play policies.
+- **Modern Mobile UI:** Built with **Kotlin**, **Jetpack Compose**, **Material 3**, and **Navigation 3**, storing user profiles locally on-device with **DataStore**.
+- **Supabase & Groq AI Backend:** Uses **Supabase** (PostgreSQL, Deno Edge Functions, and scheduled jobs) paired with **Groq LLM** to generate daily and on-demand horoscope readings.
+- **Ad-Free & Clean Telemetry:** Free of ad SDKs and advertising IDs, using Firebase Analytics and Crashlytics strictly for app stability.
 
 ### Key Capabilities
 
-1. **Detailed Birth Charts:** Comprehensive houses, rising signs, Sun, and Moon placements with astrological breakdowns.
-2. **AI-Assisted Tarot Spreads:** Classical Rider-Waite symbolism translated into insightful AI interpretations.
-3. **Daily & Weekly Transits:** Real-time updates corresponding to actual celestial alignments.
+1. **AI-Assisted Daily Horoscopes:** Structured daily readings across all 12 zodiac signs generated on schedule and on demand.
+2. **3-Card Tarot & Natal Chart Wheel:** Interactive tarot spreads and a visual natal chart wheel based on birth details.
+3. **Moon Phases & Daily Reminders:** Live moon phase display and customizable daily reminder notifications.

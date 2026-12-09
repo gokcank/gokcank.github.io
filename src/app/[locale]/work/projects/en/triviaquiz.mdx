@@ -1,24 +1,23 @@
 ---
 title: "TriviaQuiz"
-publishedAt: "2026-07-15"
-summary: "Offline-first, AI-assisted Turkish trivia game featuring over 26,000 questions across 13 diverse categories."
+publishedAt: "2026-12-08"
+summary: "Offline-first, ad-free Turkish trivia game with 433 bundled questions across 13 categories, 2-player Pass & Play, daily challenge, and Play Games v2 (v1.2.2)."
 tag: "Kotlin • Compose"
 link: "https://play.google.com/store/apps/details?id=com.gokcank.triviaquiz"
 ---
 
 ## Project Overview
 
-**TriviaQuiz** is an expansive, offline-first trivia game delivering an entertaining knowledge experience with over 26,000 verified questions in Turkish. Designed with Google Play Games Services integration, it allows players to unlock achievements and compete on global leaderboards without requiring an active internet connection.
+**TriviaQuiz** is an offline-first, completely **ad-free** Turkish trivia game live on Google Play (**v1.2.2**). It bundles **433 curated questions** across 13 categories directly inside the app and supports both solo progression and 2-player local matches.
 
 ### Architecture & Technical Design
 
-- **Architecture:** Clean Architecture, Single Activity design, and predictable MVI (Model-View-Intent) state management.
-- **Modern UI:** Built entirely in **Jetpack Compose** with fluid question transitions, reactive timers, and dynamic color palettes.
-- **Optimized Question Engine:** High-speed SQLite queries capable of retrieving randomized questions in sub-milliseconds.
-- **Play Games Integration:** Global leaderboards and category-specific milestone achievements.
+- **Offline Question & Progress Engine:** Bundled JSON question bank parsed via `kotlinx.serialization`, with player scores, streaks, and XP levels persisted locally in **DataStore**.
+- **Modern Jetpack Compose UI:** Built with **Kotlin**, **Material 3**, and **Navigation 3** for fluid screen transitions, countdown timers, and dynamic theming.
+- **Google Play Games v2:** Integrates global leaderboards and unlockable achievements.
 
 ### Key Capabilities
 
-1. **13 Broad Categories:** History, Geography, Cinema, Science, Literature, Sports, and more.
-2. **True Offline Play:** Seamless experience on subways, flights, or anywhere without cell reception.
-3. **Lifeline System:** 50/50, question pass, and time extensions for engaging gameplay.
+1. **433 Curated Questions in 13 Categories:** History, Geography, Science, Literature, Cinema, Sports, and more — playable completely offline.
+2. **2-Player Pass & Play Mode:** Turn-based head-to-head trivia matches on a single device.
+3. **Daily Challenge & XP Progression:** Daily themed rounds, level progression, and strategic lifelines.

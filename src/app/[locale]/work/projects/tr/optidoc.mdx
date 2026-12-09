@@ -1,23 +1,23 @@
 ---
 title: "OptiDoc"
-publishedAt: "2026-06-20"
-summary: "Android platformu için geliştirilen, yerel ve gizlilik korumalı akıllı doküman ve dosya optimizasyon aracı."
-tag: "Kotlin"
+publishedAt: "2026-12-07"
+summary: "Cihaz içi ML Kit belge tarama, metin okuma (OCR), PDF/JPEG/TXT dışa aktarma, imza ve filigran destekli, tamamen çevrimdışı ve reklamsız Android belge tarayıcı (v1.3.2)."
+tag: "Kotlin • Compose"
 link: "https://play.google.com/store/apps/details?id=com.gokcank.optidoc"
 ---
 
 ## Proje Genel Bakışı
 
-**OptiDoc**, Android cihazlarda belgelerin, taranmış evrakların ve PDF dosyalarının kalitesini koruyarak boyutlarını küçülten, tamamen cihaz üzerinde (on-device) çalışan bir dosya optimizasyon yardımcı aracıdır.
+**OptiDoc**, Google Play'de **v1.3.2** sürümüyle tamamen **reklamsız** olarak yayında olan, çevrimdışı öncelikli bir Android belge tarama ve metin okuma (OCR) uygulamasıdır. Belgeleri harici sunuculara göndermeden doğrudan cihaz üzerinde tarar, düzenler ve dışa aktarır.
 
 ### Mimari & Teknik Tasarım
 
-- **Cihaz İçi İşleme (On-Device Processing):** Belgeler asla harici sunuculara yüklenmez; tüm optimizasyon algoritmaları doğrudan cihazın işlemcisi üzerinde yerel olarak çalıştırılır.
-- **Akıllı Sıkıştırma Motoru:** Metin okunabilirliğini bozmadan gereksiz meta verileri ve yüksek çözünürlüklü gömülü raster görselleri optimize eden akıllı sıkıştırma mantığı.
-- **Modern Kotlin Altyapısı:** Android Jetpack bileşenleri, Coroutines ile arka plan dosya I/O işlemleri ve scoped storage uyumluluğu.
+- **Cihaz İçi ML Kit İşleme:** **ML Kit Document Scanner** ve **Text Recognition (OCR)** ile belgeleri internetsiz ortamda otomatik kenar algılama ve metin tanıma ile işler.
+- **Modern Android Altyapısı:** **Kotlin**, **Jetpack Compose**, **Material 3**, **Hilt DI**, **Room DB** ve **Coil** ile akıcı, karanlık/aydınlık mod uyumlu arayüz.
+- **Sıfır Bulut & Sıfır Reklam:** Hassas kişisel ve kurumsal evraklar cihaz dışına çıkarılmaz; reklam veya izleme kodu içermez.
 
-### Öne Çıkan Yetenekler
+### Öne Çıkan Özellikler
 
-1. **PDF Boyut Küçültme:** E-posta ve mesajlaşma sınırlarına takılan büyük PDF evraklarını hızlıca optimize etme.
-2. **Toplu İşlem Desteği:** Tek seferde birden fazla dosyayı kuyruğa alarak arka planda işleyebilme.
-3. **Gizlilik Garantisi:** Hassas kurumsal ve kişisel belgeler için %100 çevrimdışı işlem güvencesi.
+1. **Akıllı Belge Tarama & OCR:** Kamera veya galeriden otomatik perspektif düzeltmeli tarama ve taranan sayfalardan doğrudan metin çıkarımı.
+2. **Çoklu Dışa Aktarma:** Belgeleri **PDF**, **JPEG** veya **TXT** formatında kaydetme ve paylaşma.
+3. **İmza, Filigran & Klasörleme:** El yazısı imza ekleme, özel filigran uygulama ve klasörler halinde düzenli arşivleme (TR/EN arayüz).

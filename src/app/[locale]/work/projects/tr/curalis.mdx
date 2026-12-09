@@ -1,25 +1,24 @@
 ---
 title: "Curalis"
-publishedAt: "2026-07-20"
-summary: "Kotlin ve Jetpack Compose ile geliştirilen, gizlilik odaklı akıllı ilaç ve kişisel sağlık takip Android uygulaması."
+publishedAt: "2026-12-07"
+summary: "İlaç takibi, TİTCK ilaç sözlüğü, ölçüm kaydı ve isteğe bağlı şifreli yedekleme sunan, yerel öncelikli (local-first) kişisel sağlık uygulaması (v1.11.1)."
 tag: "Kotlin • Compose"
 link: "https://github.com/gokcank/Curalis"
 ---
 
 ## Proje Genel Bakışı
 
-**Curalis**, kullanıcıların günlük ilaç ve sağlık takip süreçlerini en üst düzeyde gizlilikle, tamamen cihaz üzerinde (offline-first) yönetmelerini sağlayan modern bir Android uygulamasıdır. Kullanıcıların hassas sağlık verilerini üçüncü taraf sunuculara göndermeden, yerel şifreli depolama ile tam denetim sunar.
+**Curalis**, kişisel ilaç planlaması, doz takibi ve sağlık ölçümlerini gizlilik odaklı bir yapıyla yönetmek için geliştirilmiş yerel öncelikli (local-first) bir Android uygulamasıdır. **v1.11.1** sürümüyle GitHub Releases üzerinden doğrudan APK olarak dağıtılmakta olup kaynak kodu açıktır (tüm hakları saklıdır).
 
 ### Mimari & Teknik Tasarım
 
-- **Modern Android Mimarisi:** Google tarafından tavsiye edilen Clean Architecture ve MVVM desenleri temel alınarak geliştirilmiştir.
-- **Kullanıcı Arayüzü:** Akıcı animasyonlar, karanlık mod desteği ve Material 3 tasarım ilkeleriyle saf **Jetpack Compose** kullanılarak inşa edilmiştir.
-- **Yerel Veri Katmanı:** Tüm sağlık ve ilaç kayıtları, cihaz üzerinde **Room DB** (SQLite) ile şifreli ve ilişkisel yapıda saklanır.
-- **Arka Plan Görevleri:** Zamanında ve batarya dostu bildirimler için **WorkManager** ve AlarmManager altyapısı entegre edilmiştir.
+- **Modern Android Mimarisi:** Clean Architecture ve MVVM temeli üzerine **Kotlin**, **Jetpack Compose** ve **Material 3** (alt gezinme çubuğu ve açık gradyan tema) ile geliştirilmiştir.
+- **Bağımlılık Yönetimi & Yerel Depolama:** **Hilt** ile modüler yapı ve **Room DB** üzerinde cihaz içi kalıcı veri saklama.
+- **Güvenilir Hatırlatıcı Altyapısı:** **WorkManager** ve **AlarmManager** API'leri, özel bildirim ses kanalları ve sesli okuma (TTS) desteğiyle zamanında uyarılar.
 
-### Öne Çıkan Yetenekler
+### Öne Çıkan Özellikler
 
-1. **Akıllı İlaç Takvimi:** Çoklu dozaj, periyodik saatler ve esnek kullanım sıklığı desteği.
-2. **Kişisel Sağlık Günlüğü:** Tansiyon, kan şekeri, nabız ve semptom kayıtlarını grafiksel analizlerle takip edebilme.
-3. **Stok & Yenileme Uyarıları:** Kritik seviyeye inen ilaçlar için erken bildirim sistemi.
-4. **Sıfır Veri Toplama:** Cihaz dışına hiçbir analitik veya telemetri verisi aktarılmaz; mahremiyet esastır.
+1. **Esnek İlaç Planlama & Tedavi Grupları:** Karmaşık doz aralıkları, tedavi grupları, duraklatma/arşivleme ve stok bitmeden erken uyarı.
+2. **TİTCK İlaç Sözlüğü & Barkod Tarama:** Yerleşik TİTCK ilaç rehberi araması ve barkod ile hızlı ilaç ekleme.
+3. **Sağlık Günlüğü & PDF Raporları:** Tansiyon, şeker, nabız ve semptom takibi ile paylaşılabilir PDF sağlık raporları.
+4. **İsteğe Bağlı Şifreli Yedekleme:** Sıfır takipçi/analitik politikası; isteğe bağlı olarak cihaz içine (SAF) veya Google Drive (`appDataFolder`) alanına şifreli otomatik yedekleme.

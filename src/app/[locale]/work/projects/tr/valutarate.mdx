@@ -1,23 +1,23 @@
 ---
 title: "ValutaRate"
-publishedAt: "2026-06-15"
-summary: "Gerçek zamanlı döviz kuru takibi, anlık parite dönüşümü ve finansal hesaplama Android uygulaması."
-tag: "Kotlin"
+publishedAt: "2026-12-07"
+summary: "TCMB resmi kurlarıyla çalışan, çevrimdışı önbellekli, özel trend grafikli ve 4 dilli reklamsız döviz takip ve çevirici uygulaması (v1.3.1)."
+tag: "Kotlin • Compose"
 link: "https://play.google.com/store/apps/details?id=com.gokcank.valutarate"
 ---
 
 ## Proje Genel Bakışı
 
-**ValutaRate**, küresel ve yerel para birimlerinin güncel değerlerini, çapraz kurlarını ve altın/kripto endekslerini anlık olarak takip etmeyi sağlayan hafif ve kullanıcı dostu bir finansal hesaplama aracıdır.
+**ValutaRate**, Türkiye Cumhuriyet Merkez Bankası'nın (TCMB) resmi gösterge kur verilerini temel alan, **v1.3.1** sürümüyle Google Play'de tamamen **reklamsız** olarak yayında olan hızlı ve sade bir döviz takip ve çevirici uygulamasıdır.
 
 ### Mimari & Teknik Tasarım
 
-- **Çevrimdışı Kur Hafızası:** İnternet kesintilerinde en son çekilen güncel kurları yerel veritabanında saklayarak hesap makinesinin her koşulda çalışmasını sağlayan offline-first kurgu.
-- **Düşük Gecikmeli Veri Akışı:** Güvenilir finansal API sağlayıcıları üzerinden otomatik ve manuel yenileme seçenekleri.
-- **Hafif Bellek Profili:** Minimal bağımlılık ve saf Kotlin mimarisi ile batarya dostu arka plan güncellemeleri.
+- **Resmi TCMB Veri Akışı:** **Retrofit** ve **OkHttp** üzerinden doğrudan TCMB resmi XML kur servisine bağlanır.
+- **Çevrimdışı Önbellek & Durum Yönetimi:** **Room DB** ve **DataStore** ile son alınan kurları yerelde saklayarak internet yokken de çalışma imkanı sunar.
+- **Özel Canvas Grafikler:** Harici grafik kütüphanesi olmadan, Jetpack Compose Canvas üzerinde çizilmiş 7 ve 15 günlük akıcı Bezier kur trend grafikleri (**Kotlin**, **Material 3**, **Hilt**).
 
-### Öne Çıkan Yetenekler
+### Öne Çıkan Özellikler
 
-1. **Çoklu Para Birimi Dönüştürücü:** Tek ekranda birden çok para birimini aynı anda birbirine dönüştürme.
-2. **Favori Portföy Takibi:** Sık kullanılan para birimlerini başa sabitleme ve anlık fiyat bildirimleri.
-3. **Tarihsel Değişim Grafikleri:** Kurların 7 günlük, 30 günlük ve yıllık trend analizleri.
+1. **Anlık Çoklu Kur Çevirici:** Başlıca döviz birimleri arasında hızlı hesaplama ve çapraz dönüşüm.
+2. **7G / 15G Kur Trendleri:** Seçilen para biriminin geçmiş kur hareketlerini etkileşimli grafik üzerinde inceleme.
+3. **4 Dilli Arayüz & Tema Desteği:** Türkçe, İngilizce, Almanca ve Fransızca dil seçenekleri; açık ve koyu tema uyumu.

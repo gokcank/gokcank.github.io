@@ -1,24 +1,23 @@
 ---
 title: "AstroYorum"
-publishedAt: "2026-06-27"
-summary: "Kotlin ve Jetpack Compose ile geliştirilen, yapay zeka destekli bir Astroloji ve Tarot Android uygulaması."
+publishedAt: "2026-12-07"
+summary: "Yapay zeka destekli günlük burç yorumları, 3 kartlı tarot, doğum haritası çarkı ve ay evresi takibi sunan tamamen reklamsız Türkçe astroloji uygulaması (v1.1.4)."
 tag: "Kotlin • Compose"
 link: "https://play.google.com/store/apps/details?id=com.gokcank.astroyorum"
 ---
 
 ## Proje Genel Bakışı
 
-**AstroYorum**, gökbilimsel hesaplamaları ve kadim astroloji prensiplerini yapay zeka analizleriyle buluşturan modern bir Android uygulamasıdır. Doğum haritası analizlerinden günlük burç ve tarot açılımlarına kadar kişiselleştirilmiş bir astroloji deneyimi sunar.
+**AstroYorum**, Google Play'de **v1.1.4** sürümüyle tamamen **reklamsız** olarak yayında olan, yapay zeka destekli modern bir Türkçe astroloji ve tarot uygulamasıdır. Günlük yapılandırılmış burç yorumları, etkileşimli tarot açılımları ve görsel doğum haritası çarkını sade bir deneyimde buluşturur.
 
 ### Mimari & Teknik Tasarım
 
-- **Kullanıcı Arayüzü:** Akıcı animasyonlar, kozmik görsel temalar ve karanlık mod estetiği için saf **Jetpack Compose**.
-- **Doğum Haritası Motoru:** Kullanıcının doğum yeri ve saatine göre gök cisimlerinin kesin koordinatlarını çıkaran yerel hesaplama algoritmaları.
-- **Backend & Bulut Entegrasyonu:** Firebase Firestore ve Firebase Authentication ile güvenli ve senkronize kullanıcı profili yönetimi.
-- **Monetizasyon Altyapısı:** Google AdMob politikalarına tam uyumlu, kullanıcı deneyimini bölmeyen reklam entegrasyonu.
+- **Modern Mobil Arayüz:** **Kotlin**, **Jetpack Compose**, **Material 3** ve **Navigation 3** ile akıcı gezinme; kullanıcı profili ve tercihler cihazda **DataStore** üzerinde saklanır.
+- **Supabase & Groq Yapay Zeka Altyapısı:** **Supabase** (PostgreSQL, Deno Edge Functions ve zamanlanmış görevler) üzerinde **Groq LLM** kullanarak günlük ve isteğe bağlı burç yorumları üretir.
+- **Reklamsız & Temiz Telemetri:** Reklam SDK'sı ve reklam kimliği olmadan, yalnızca temel kararlılık takibi için Firebase Analytics ve Crashlytics kullanır.
 
-### Öne Çıkan Yetenekler
+### Öne Çıkan Özellikler
 
-1. **Kişiselleştirilmiş Doğum Haritası:** Yükselen, Ay ve Güneş burcu konumları ve ev yerleşimleri.
-2. **Yapay Zeka Destekli Tarot:** Klasik Rider-Waite sembolizmini güncel yapay zeka yorumlarıyla harmanlayan açılımlar.
-3. **Günlük & Haftalık Öngörüler:** Gökyüzü transitlerine göre anlık güncellenen burç analizleri.
+1. **Günlük Yapay Zeka Destekli Yorumlar:** 12 burç için zamanlanmış ve talep üzerine güncellenen yapılandırılmış günlük yorumlar.
+2. **3 Kartlı Tarot & Doğum Haritası Çarkı:** Etkileşimli tarot açılımları ve kişisel doğum bilgilerine göre çizilen görsel harita çarkı.
+3. **Ay Evresi & Günlük Hatırlatıcılar:** Anlık ay evresi görünümü ve özelleştirilebilir günlük bildirim saati.

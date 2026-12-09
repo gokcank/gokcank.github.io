@@ -1,23 +1,23 @@
 ---
 title: "OptiDoc"
-publishedAt: "2026-06-20"
-summary: "On-device, privacy-preserving document and file compression utility for the Android ecosystem."
-tag: "Kotlin"
+publishedAt: "2026-12-07"
+summary: "Offline-first, ad-free Android document scanner with on-device ML Kit scanning & OCR, PDF/JPEG/TXT export, signatures, and watermarks (v1.3.2)."
+tag: "Kotlin • Compose"
 link: "https://play.google.com/store/apps/details?id=com.gokcank.optidoc"
 ---
 
 ## Project Overview
 
-**OptiDoc** is a privacy-conscious Android utility designed to shrink the file footprint of scanned documents, photos, and PDF files without degrading visual readability. All operations execute strictly on-device, safeguarding sensitive enterprise and personal paperwork.
+**OptiDoc** is an offline-first, completely **ad-free** Android document scanner and OCR utility live on Google Play (**v1.3.2**). It scans, organizes, annotates, and exports documents directly on the device without uploading files to external servers.
 
 ### Architecture & Technical Design
 
-- **On-Device Compression:** Zero network calls for file processing; all compression algorithms leverage client-side hardware processing.
-- **Intelligent Downsampling:** Strips obsolete metadata while selectively recompressing embedded raster images to preserve crisp typography.
-- **Modern Kotlin Stack:** Android Jetpack components, Kotlin Coroutines for asynchronous file streaming, and strict Scoped Storage support.
+- **On-Device ML Kit Processing:** Powered by **ML Kit Document Scanner** and **Text Recognition (OCR)** for automatic edge detection, perspective correction, and offline text extraction.
+- **Modern Android Stack:** Built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Hilt DI**, **Room DB**, and **Coil** with dark/light theme support.
+- **Zero Cloud & Zero Ads:** Sensitive personal and business documents never leave the device; completely free of ads and trackers.
 
 ### Key Capabilities
 
-1. **PDF Compression:** Rapidly optimizes oversized PDF documents to easily clear email and messenger attachment thresholds.
-2. **Batch File Processing:** Enqueue multiple documents simultaneously for background execution.
-3. **Guaranteed Privacy:** 100% offline assurance for confidential legal, academic, and financial documents.
+1. **Smart Scanning & OCR:** Scan from camera or gallery with automatic perspective cropping and extract editable text directly from pages.
+2. **Multi-Format Export:** Export and share documents cleanly as **PDF**, **JPEG**, or **TXT**.
+3. **Signatures, Watermarks & Folders:** Place handwritten signatures, apply custom watermarks, and organize scans into folders (bilingual EN/TR UI).

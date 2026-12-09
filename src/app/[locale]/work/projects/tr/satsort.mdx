@@ -1,23 +1,23 @@
 ---
 title: "SatSort"
-publishedAt: "2026-07-05"
-summary: "Vestel, Beko, Arçelik TV'ler için Python ve Qt6 ile geliştirilen masaüstü uydu kanal listesi (.sdx) düzenleyicisi."
+publishedAt: "2026-08-29"
+summary: "Vestel, Arçelik, Beko ve Grundig TV'ler için Python ve Qt6 ile geliştirilmiş, APT deposu ve 5 dilli web önizlemesine sahip açık kaynak .sdx kanal listesi düzenleyicisi (v1.1.0)."
 tag: "Python • Qt6"
 link: "https://github.com/gokcank/SatSort"
 ---
 
 ## Proje Genel Bakışı
 
-**SatSort**, akıllı televizyonlarda (özellikle Vestel, Arçelik, Beko ve Grundig üretimi cihazlar) kullanılan tescilli `.sdx` ikili (binary) uydu kanal listesi dosyalarını modern bir masaüstü arayüzünde kolayca düzenlemeyi sağlayan açık kaynaklı bir Linux aracıdır.
+**SatSort**, Vestel, Arçelik, Beko ve Grundig akıllı televizyonların kullandığı ikili (binary) SatcoDX `.sdx` uydu kanal listesi dosyalarını düzenlemek için **Python** ve **PySide6 (Qt6)** ile geliştirilmiş açık kaynaklı bir Linux masaüstü aracıdır (**v1.1.0**).
 
 ### Mimari & Teknik Tasarım
 
-- **İkili Veri Ayrıştırma (Binary Parsing):** `.sdx` dosya formatının bayt düzeyinde mimarisi tersine mühendislik yaklaşımıyla çözümlenmiş ve hatasız okuma/yazma motoru Python ile geliştirilmiştir.
-- **Masaüstü Arayüzü (PySide6 / Qt6):** Modern masaüstü standartlarına uygun, hızlı ve kararlı bir Qt6 grafik arayüzü.
-- **Kanal Organizasyon Motoru:** Çoklu seçim, sürükle-bırak sıralama, LCN (Mantıksal Kanal Numarası) yeniden indeksleme ve arama filtreleri.
+- **Bayt Düzeyinde `.sdx` Ayrıştırıcı:** Tescilli ikili `.sdx` dosya yapısını doğrudan okuyup doğrulayan ve 81 birim testiyle korunan ayrıştırıcı motor.
+- **Yerel Linux Dağıtımı:** GitHub Releases üzerinden `.deb`, **AppImage** ve tek parça çalıştırılabilir dosya; ayrıca GitHub Pages üzerinde barındırılan statik **APT deposu** (`https://gokcank.github.io/SatSort/`).
+- **Web Önizleme & Çoklu Dil:** Proje web sayfası üzerinde tarayıcı içi `.sdx` önizleme aracı ve **5 dilli** (TR, EN, DE, FR, ES) masaüstü arayüzü.
 
-### Öne Çıkan Yetenekler
+### Öne Çıkan Özellikler
 
-1. **Sürükle-Bırak Sıralama:** Yüzlerce uydu kanalını saniyeler içinde fareyle istenen sıraya dizebilme.
-2. **Favori & Kategori Yönetimi:** Spor, Haber, Sinema gibi özel favori paketleri oluşturma.
-3. **Otomatik Yedekleme:** Orijinal `.sdx` dosyasını düzenleme öncesinde otomatik güvenceye alan koruma mekanizması.
+1. **Sürükle-Bırak & Toplu Düzenleme:** Yüzlerce uydu ve karasal kanalı saniyeler içinde sıralama, LCN yeniden numaralandırma ve hızlı arama.
+2. **Liste Karşılaştırma & Temizleme:** İki `.sdx` listesini karşılaştırma, yinelenen veya bozuk kayıtları temizleme ve favori grupları yönetme.
+3. **Otomatik Güvenlik Yedeklemesi:** Her kaydetme işleminden önce orijinal `.sdx` dosyasının güvenli yedeğini otomatik oluşturma.
