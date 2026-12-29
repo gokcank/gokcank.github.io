@@ -36,8 +36,8 @@ const home: Home = {
   headline: <>Yapay zeka asistanları (AI-Assisted) ve modern teknolojilerle fikirleri uçtan uca Android uygulamalarına, Linux masaüstü araçlarına ve web projelerine dönüştürüyorum.</>,
   featured: {
     display: true,
-    title: "Fake Hunter v1.1.0",
-    href: "/work/fake-hunter",
+    title: "Evir",
+    href: "/work/evir",
   },
   subline: <></>,
 };

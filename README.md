@@ -32,9 +32,9 @@ Personal bilingual (TR/EN) portfolio website built with **Next.js 16**, **React 
 
 ## 📂 Featured Projects
 
-1. **[Fake Hunter](https://github.com/gokcank/Fake-Hunter)** — Zero-internet-permission, dual-variant hardware verification and anti-fraud toolkit for Android (`Kotlin • Compose • Shell`, `v1.1.0`).
-2. **[Curalis](https://github.com/gokcank/Curalis)** — Local-first personal medication & health tracker with TİTCK lookup and optional encrypted backups (`Kotlin • Compose`, `v1.11.1`).
-3. **[Evir](https://gokcank.github.io/evir/)** — Ad-free, offline-capable bilingual (TR/EN) browser photo toolkit for cropping, adjusting, redacting, converting, and cleaning metadata (`TypeScript • Vite • GPL-3.0`).
+1. **[Evir](https://gokcank.github.io/evir/)** — Ad-free, offline-capable bilingual (TR/EN) browser photo toolkit for cropping, adjusting, redacting, converting, and cleaning metadata (`TypeScript • Vite • GPL-3.0`).
+2. **[Fake Hunter](https://github.com/gokcank/Fake-Hunter)** — Zero-internet-permission, dual-variant hardware verification and anti-fraud toolkit for Android (`Kotlin • Compose • Shell`, `v1.1.0`).
+3. **[Curalis](https://github.com/gokcank/Curalis)** — Local-first personal medication & health tracker with TİTCK lookup and optional encrypted backups (`Kotlin • Compose`, `v1.11.1`).
 4. **[Ebru Studio](https://gokcank.github.io/ebru-studio/)** — Zero-dependency Canvas 2D & TypeScript browser art toy simulating traditional Turkish marbling (`TypeScript • Canvas 2D`).
 5. **[ValutaRate](https://play.google.com/store/apps/details?id=com.gokcank.valutarate)** — Ad-free currency tracker and converter powered by official TCMB rates with 4-language UI (`Kotlin • Compose`, `v1.3.1`).
 6. **[OptiDoc](https://play.google.com/store/apps/details?id=com.gokcank.optidoc)** — Offline-first, ad-free ML Kit document scanner & OCR app with PDF/JPEG/TXT export (`Kotlin • Compose`, `v1.3.2`).

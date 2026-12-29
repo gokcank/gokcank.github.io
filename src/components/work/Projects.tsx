@@ -3,7 +3,7 @@ import { getPosts } from "@/utils/utils";
 import { ProjectCard } from "@/components";
 import {
   PROJECT_ICON_MAP,
-  getFakeHunterSpotlightProps,
+  getEvirSpotlightProps,
   isMutedStatusSlug,
   sortRawProjects,
 } from "./projectCatalog";
@@ -71,9 +71,9 @@ export function Projects({
       >
         {displayedProjects.map((post, index) => {
           const isSpotlight =
-            spotlightFirst && index === 0 && post.slug === "fake-hunter";
+            spotlightFirst && index === 0 && post.slug === "evir";
           const spotlightProps = isSpotlight
-            ? getFakeHunterSpotlightProps(locale)
+            ? getEvirSpotlightProps(locale)
             : undefined;
 
           return (

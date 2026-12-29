@@ -42,9 +42,9 @@ export const PROJECT_PLATFORM_MAP: Record<string, ProjectPlatform> = {
 };
 
 export const PROJECT_ORDER = [
+  "evir",
   "fake-hunter",
   "curalis",
-  "evir",
   "ebru-studio",
   "valutarate",
   "optidoc",
@@ -65,14 +65,14 @@ export function getProjectPlatform(slug: string): ProjectPlatform {
   return PROJECT_PLATFORM_MAP[slug] ?? "android";
 }
 
-export function getFakeHunterSpotlightProps(locale: string) {
+export function getEvirSpotlightProps(locale: string) {
   return {
     featured: true,
-    eyebrow: locale === "tr" ? "ÖNE ÇIKAN · ANDROID" : "SPOTLIGHT · ANDROID",
+    eyebrow: locale === "tr" ? "ÖNE ÇIKAN · WEB" : "SPOTLIGHT · WEB",
     highlights:
       locale === "tr"
-        ? ["Sıfır İnternet İzni", "Çift Varyant", "CRC32 Doğrulama"]
-        : ["Zero Internet Permission", "Dual Variants", "CRC32 Verification"],
+        ? ["Cihaz İçi İşleme", "Reklamsız · Çevrimdışı", "Kırp · Dönüştür · Meta"]
+        : ["On-Device Processing", "Ad-Free · Offline", "Crop · Convert · Meta"],
   };
 }
 

@@ -6,7 +6,7 @@ import { ProjectCard } from "@/components";
 import {
   PlatformFilter,
   ProjectSummaryItem,
-  getFakeHunterSpotlightProps,
+  getEvirSpotlightProps,
 } from "./projectCatalog";
 import gridStyles from "./Projects.module.scss";
 import styles from "./WorkCatalog.module.scss";
@@ -49,7 +49,7 @@ export function WorkCatalog({ projects, locale, labels }: WorkCatalogProps) {
       ? projects
       : projects.filter((p) => p.platform === activeFilter);
 
-  const spotlightProps = getFakeHunterSpotlightProps(locale);
+  const spotlightProps = getEvirSpotlightProps(locale);
 
   return (
     <div className={styles.catalog}>
@@ -88,7 +88,7 @@ export function WorkCatalog({ projects, locale, labels }: WorkCatalogProps) {
           >
             {visibleProjects.map((project, index) => {
               const isSpotlight =
-                index === 0 && project.slug === "fake-hunter";
+                index === 0 && project.slug === "evir";
 
               return (
                 <ProjectCard
