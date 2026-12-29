@@ -142,7 +142,7 @@ export default async function About({
 
   const metrics = [
     {
-      value: "17",
+      value: "20",
       label: isTr ? "Herkese Açık Repo" : "Public Repos",
     },
     {

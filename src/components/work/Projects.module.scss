@@ -27,6 +27,12 @@
     grid-column: span 3;
   }
 
+  &[data-count="11"] {
+    > *:nth-child(n + 9) {
+      grid-column: span 2;
+    }
+  }
+
   &[data-count="7"] {
     > *:nth-child(n + 5) {
       grid-column: span 2;

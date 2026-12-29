@@ -15,6 +15,7 @@ import styles from "./ProjectDetail.module.scss";
 const DEFAULT_LINKS: Record<string, string> = {
   "fake-hunter": "https://github.com/gokcank/Fake-Hunter",
   curalis: "https://github.com/gokcank/Curalis",
+  evir: "https://gokcank.github.io/evir/",
   "ebru-studio": "https://gokcank.github.io/ebru-studio/",
   nucleus: "https://gokcank.github.io/Nucleus/",
   satsort: "https://github.com/gokcank/SatSort",
@@ -31,6 +32,7 @@ const DEFAULT_LINKS: Record<string, string> = {
 const PROJECT_STATUS_MAP: Record<string, { tr: string; en: string }> = {
   "fake-hunter": { tr: "v1.1.0 · Aktif", en: "v1.1.0 · Active" },
   curalis: { tr: "v1.11.1 · Aktif", en: "v1.11.1 · Active" },
+  evir: { tr: "Canlı Web · Aktif", en: "Live Web · Active" },
   "ebru-studio": { tr: "Canlı Web · Aktif", en: "Live Web · Active" },
   valutarate: { tr: "v1.3.1 · Aktif", en: "v1.3.1 · Active" },
   optidoc: { tr: "v1.3.2 · Aktif", en: "v1.3.2 · Active" },
@@ -122,7 +124,10 @@ function getActionLabel(link: string, isTr: boolean): string {
   if (link.includes("play.google.com")) {
     return isTr ? "Google Play'de Gör" : "View on Google Play";
   }
-  if (link.includes("github.io/ebru-studio")) {
+  if (
+    link.includes("github.io/ebru-studio") ||
+    link.includes("github.io/evir")
+  ) {
     return isTr ? "Canlı Uygulamayı Aç" : "Open Live App";
   }
   if (link.includes("github.io/Nucleus")) {

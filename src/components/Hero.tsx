@@ -36,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({
   const stats = [
     { value: "4", label: statsLabels.playStore },
     { value: String(projectCount), label: statsLabels.showcase },
-    { value: "17", label: statsLabels.publicRepos },
+    { value: "20", label: statsLabels.publicRepos },
     { value: locale === "tr" ? "%100" : "100%", label: statsLabels.adFree },
   ];
 

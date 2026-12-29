@@ -1,0 +1,27 @@
+---
+title: "Evir"
+publishedAt: "2026-12-29"
+summary: "Ad-free, offline-capable bilingual (TR/EN) browser photo toolkit that crops, adjusts, redacts, converts, and strips hidden metadata completely on your own device without uploads."
+tag: "TypeScript • Vite • GPL-3.0"
+link: "https://gokcank.github.io/evir/"
+images:
+  - "/images/projects/screenshots/evir/en-2-crop.webp"
+  - "/images/projects/screenshots/evir/en-7-convert.webp"
+  - "/images/projects/screenshots/evir/en-8-metadata.webp"
+---
+
+## Project Overview
+
+**Evir** brings everyday photo jobs—cropping, adjusting, redacting sensitive details, converting for specific destinations, and cleaning hidden metadata (EXIF/location)—into one clean screen with **no account, no ads, and no analytics** (GPL-3.0 licensed, live on GitHub Pages).
+
+### Architecture & Privacy Design
+
+- **100% On-Device Processing:** Files never leave the device and there is no upload server; everything runs directly in the browser (**TypeScript**, **Vite**, zero UI framework).
+- **Lazy-Loaded Image Engines:** `libheif-js` (HEIC decoding), `@jsquash/avif`, and `@jsquash/webp` download only when needed to keep the initial load fast and lightweight.
+- **Offline-Ready & Non-Destructive:** Works offline after the first visit, supports home-screen installation, and never modifies the original file.
+
+### Key Capabilities
+
+1. **Crop & Document Photo Sizes:** Freeform crop plus ready-made presets for profile photos, Instagram, print (10×15, 13×18, A4), Turkish ID/passport (50×60 mm), Schengen (35×45 mm), and US visa (51×51 mm) with head/chin guides.
+2. **Adjust & Hide:** Straighten tilted shots, rotate, mirror, tune brightness/contrast/vibrance; permanently cover plates, faces, or ID numbers in black/white or blur them with clear safety warnings.
+3. **Convert & Clean Metadata:** Prepare photos for WhatsApp, email, Instagram, websites, print, or strict KB limits; convert between JPG, PNG, WebP, and AVIF; inspect and selectively remove location/camera details with ZIP or share export.

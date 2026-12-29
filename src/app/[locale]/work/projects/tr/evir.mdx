@@ -1,0 +1,27 @@
+---
+title: "Evir"
+publishedAt: "2026-12-29"
+summary: "Fotoğraflarla ilgili günlük işleri hiçbir yere yüklemeden, tamamen tarayıcıda ve cihaz içinde çözen; reklamsız, çevrimdışı çalışabilen ve çift dilli (TR/EN) dosya aracı."
+tag: "TypeScript • Vite • GPL-3.0"
+link: "https://gokcank.github.io/evir/"
+images:
+  - "/images/projects/screenshots/evir/tr-2-crop.webp"
+  - "/images/projects/screenshots/evir/tr-7-convert.webp"
+  - "/images/projects/screenshots/evir/tr-8-metadata.webp"
+---
+
+## Proje Genel Bakışı
+
+**Evir**, fotoğraf kırpma, düzeltme, hassas alan gizleme, hedefe göre dönüştürme ve gizli meta veri (EXIF/konum) temizleme işlemlerini tek ekranda sunan; **hesapsız, reklamsız ve takipçisiz** bir web uygulamasıdır (GPL-3.0 lisanslı, GitHub Pages üzerinde canlı).
+
+### Mimari & Gizlilik Yaklaşımı
+
+- **Tamamen Yerel İşleme:** Dosyalar sunucuya hiç yüklenmez; tüm dönüşümler ve düzenlemeler doğrudan kullanıcının tarayıcısında çalışır (**TypeScript**, **Vite**, UI çatısı olmadan).
+- **Tek Seferde İsteğe Bağlı Motorlar:** `libheif-js` (HEIC okuma), `@jsquash/avif` ve `@jsquash/webp` yalnızca ihtiyaç duyulduğunda indirilir; ilk yükleme hafif kalır.
+- **Çevrimdışı & Ana Ekrana Eklenebilir:** İlk ziyaretten sonra internetsiz çalışır; orijinal dosyaya hiç dokunmadan her zaman yeni dosya üretir.
+
+### Öne Çıkan Özellikler
+
+1. **Kırp & Belge Fotoğrafı:** Serbest kırpmanın yanında profil, Instagram, baskı (10×15, 13×18, A4) ile kimlik/pasaport (50×60 mm), Schengen (35×45 mm) ve ABD vizesi (51×51 mm) şablonları ve kılavuz çizgileri.
+2. **Düzelt & Gizle:** Eğik fotoğraf hizalama, döndürme, aynalama, ışık/kontrast/canlılık ayarları; plaka, yüz veya adresleri siyah/beyaz kapatma ya da bulanıklaştırma.
+3. **Dönüştür & Meta Temizle:** WhatsApp, e-posta, Instagram, web, baskı veya KB sınırı hedefleri; JPG, PNG, WebP, AVIF dönüşümü; konum ve kamera ayrıntılarını seçerek silme ve ZIP/paylaşım çıktısı.

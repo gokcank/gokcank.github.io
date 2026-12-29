@@ -20,9 +20,9 @@ Personal bilingual (Turkish/English) portfolio site, a static Next.js export ser
 - Texts change in Turkish and English together.
 - Check social/OG preview images after changing branding (use PNG/JPG, never SVG).
 
-## Status (as of 2026-12-09)
-- Project status: **maintenance** (full content sync + Stitch **Editorial Bento** redesign completed and live `2026-12-09`).
-- 26 TR/EN pages live and green (`10` showcase projects: Fake Hunter, Curalis, Ebru Studio, ValutaRate, OptiDoc, AstroYorum, TriviaQuiz, SatSort, Project Nucleus [Archived], NotesAssistant [Paused]; RepoArena excluded).
+## Status (as of 2026-12-29)
+- Project status: **maintenance** (full content sync + Stitch **Editorial Bento** redesign live `2026-12-09`; packages/security updated and **Evir** added locally `2026-12-29`).
+- 28 TR/EN pages (`11` showcase projects: Fake Hunter, Curalis, Evir, Ebru Studio, ValutaRate, OptiDoc, AstroYorum, TriviaQuiz, SatSort, Project Nucleus [Archived], NotesAssistant [Paused]; RepoArena excluded).
 
 ## Open items
 - Visual layout and client-side interactive clicks (theme toggle, mobile drawer, platform filter buttons) verified in built/live HTML only — not yet verified in a real/automated Chromium browser.

@@ -16,6 +16,7 @@ export interface ProjectSummaryItem {
 export const PROJECT_ICON_MAP: Record<string, string> = {
   "fake-hunter": "/images/projects/fake-hunter.png",
   curalis: "/images/projects/curalis.png",
+  evir: "/images/projects/evir.png",
   "ebru-studio": "/images/projects/ebru-studio.png",
   nucleus: "/images/projects/nucleus.png",
   satsort: "/images/projects/satsort.png",
@@ -29,6 +30,7 @@ export const PROJECT_ICON_MAP: Record<string, string> = {
 export const PROJECT_PLATFORM_MAP: Record<string, ProjectPlatform> = {
   "fake-hunter": "android",
   curalis: "android",
+  evir: "web",
   "ebru-studio": "web",
   valutarate: "android",
   optidoc: "android",
@@ -42,6 +44,7 @@ export const PROJECT_PLATFORM_MAP: Record<string, ProjectPlatform> = {
 export const PROJECT_ORDER = [
   "fake-hunter",
   "curalis",
+  "evir",
   "ebru-studio",
   "valutarate",
   "optidoc",
